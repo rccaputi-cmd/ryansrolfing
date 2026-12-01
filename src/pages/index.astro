@@ -73,7 +73,12 @@ const schema = [
      </div>
     </div>
     <div class="order-1 md:order-2">
-     <img alt="Ryan outdoors in a calm natural setting" class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl" src="/images/hero-outdoor.jpg"/>
+     <a class="block rounded-t-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8b642f]" href={bookingUrl('home-hero')} aria-label="Book a session">
+      <img alt="Book a session" class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl" src="/images/hero-outdoor.jpg"/>
+     </a>
+     <a class="mt-5 block w-full rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b642f] md:hidden" href={bookingUrl('home-hero-mobile')}>
+      Book a session
+     </a>
     </div>
    </div>
   </section>

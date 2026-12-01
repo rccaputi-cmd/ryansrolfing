@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Clarity from '../components/Clarity.astro';
 import { bookingUrl, pageSlug } from '../lib/booking';
+import { jsonLdDocument } from '../lib/structured-data';
 
 const {
   title = "Ryan’s Rolfing | Folsom Structural Bodywork",
@@ -91,7 +92,7 @@ const localBusinessSchema = {
   ],
 };
 
-const structuredData = [localBusinessSchema, ...(Array.isArray(schema) ? schema : [schema])];
+const structuredData = jsonLdDocument([localBusinessSchema, schema]);
 
 const nav = [
   { href: "/", label: "Home" },
@@ -151,7 +152,7 @@ const nav = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" is:inline set:html={structuredData} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Abel&family=Bellefair&display=swap" rel="stylesheet" />

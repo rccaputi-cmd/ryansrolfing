@@ -1,7 +1,10 @@
 ---
-// Ryan's official Microsoft Clarity tag. Production builds only (`astro build`).
-// `astro dev` leaves it out. Netlify deploy previews run a production build, so the tag is present there.
-const claritySnippet = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "z4yo2vi3do");`;
+// Microsoft Clarity. The remote tag is requested only on the live hostnames.
+// Netlify deploy previews are production builds, so a build-time PROD check is
+// not enough — the loader itself bails unless the hostname is the public site.
+// `astro dev` omits this snippet. `astro preview` and deploy previews include
+// it, then return before inserting https://www.clarity.ms/tag/.
+const claritySnippet = `(function(c,l,a,r,i,t,y){var h=(l.location&&l.location.hostname||"").toLowerCase();if(h!=="ryansrolfing.com"&&h!=="www.ryansrolfing.com")return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "z4yo2vi3do");`;
 ---
 
 {
