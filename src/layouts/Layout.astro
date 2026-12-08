@@ -15,6 +15,10 @@ const {
 const slug = pageSlug(Astro.url.pathname);
 const navBookingUrl = bookingUrl(`${slug}-nav`);
 const footerBookingUrl = bookingUrl(`${slug}-footer`);
+// #c4924a with white text is about 2.8:1. On the jaw page, use the darker gold that clears 4.5:1.
+const bookButtonClass = Astro.url.pathname.startsWith('/rolfing-for-jaw-pain-tmj-folsom')
+  ? 'bg-[#8b642f] hover:bg-[#6d4e25]'
+  : 'bg-[#c4924a] hover:bg-[#9b7139]';
 
 const siteUrl = "https://ryansrolfing.com";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
@@ -185,7 +189,7 @@ const nav = [
               <a class="transition hover:text-[#c4924a]" href={item.href}>{item.label}</a>
             ))}
           </div>
-          <a href={navBookingUrl} class="rounded-full bg-[#c4924a] px-5 py-2 text-sm uppercase tracking-[0.14em] text-white shadow-sm transition hover:bg-[#9b7139]">Book</a>
+          <a href={navBookingUrl} class:list={["rounded-full px-5 py-2 text-sm uppercase tracking-[0.14em] text-white shadow-sm transition", bookButtonClass]}>Book</a>
         </nav>
         <div class="border-t border-[#e8e1d7] px-5 py-3 md:hidden" aria-label="Mobile navigation">
           <div class="grid grid-cols-3 gap-2 text-xs uppercase tracking-[0.16em] text-[#545454]">
@@ -234,7 +238,7 @@ const nav = [
             <a class="hover:text-white" href="mailto:info@ryansrolfing.com">info@ryansrolfing.com</a><br />
             <a class="hover:text-white" href={footerBookingUrl}>Book online</a><br />
             <a class="hover:text-white" href="https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3" target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a><br />
-            <a class="hover:text-white" href="/serving/folsom-rolfing/">Folsom</a> · <a class="hover:text-white" href="/blog/">Articles</a> · <a class="hover:text-white" href="/faq/">FAQ</a> · <a class="hover:text-white" href="/craniosacral-therapy-folsom/">Craniosacral</a> · <a class="hover:text-white" href="/testimonials/">Reviews</a>
+            <a class="hover:text-white" href="/serving/folsom-rolfing/">Folsom</a> · <a class="hover:text-white" href="/blog/">Articles</a> · <a class="hover:text-white" href="/faq/">FAQ</a> · <a class="hover:text-white" href="/privacy/">Privacy</a> · <a class="hover:text-white" href="/craniosacral-therapy-folsom/">Craniosacral</a> · <a class="hover:text-white" href="/testimonials/">Reviews</a>
           </div>
         </div>
       </footer>
