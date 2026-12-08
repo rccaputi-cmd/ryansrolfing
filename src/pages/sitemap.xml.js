@@ -37,7 +37,6 @@ const pages = [
   ['serving/cameron-park-rolfing/', '0.75', unchanged],
   ['serving/placerville-rolfing/', '0.75', unchanged],
   ['serving/sacramento-rolfing/', '0.5', updated],
-  ['privacy/', '0.3', jawUpdated],
 ];
 
 export async function GET() {
