@@ -1,6 +1,7 @@
 const updated = '2026-10-15';
 const unchanged = '2026-05-27';
 const conditions = '2026-11-01';
+const jawUpdated = '2026-12-08';
 
 const pages = [
   ['', '1.0', unchanged],
@@ -14,7 +15,7 @@ const pages = [
   ['faq/', '0.75', unchanged],
   ['testimonials/', '0.75', unchanged],
   ['blog/', '0.7', unchanged],
-  ['rolfing-for-jaw-pain-tmj-folsom/', '0.9', unchanged],
+  ['rolfing-for-jaw-pain-tmj-folsom/', '0.9', jawUpdated],
   ['rolfing-for-headaches-migraines-folsom/', '0.9', unchanged],
   ['rolfing-for-neck-pain-folsom/', '0.9', unchanged],
   ['rolfing-for-shoulder-pain-folsom/', '0.9', conditions],
@@ -36,6 +37,7 @@ const pages = [
   ['serving/cameron-park-rolfing/', '0.75', unchanged],
   ['serving/placerville-rolfing/', '0.75', unchanged],
   ['serving/sacramento-rolfing/', '0.5', updated],
+  ['privacy/', '0.3', jawUpdated],
 ];
 
 export async function GET() {
