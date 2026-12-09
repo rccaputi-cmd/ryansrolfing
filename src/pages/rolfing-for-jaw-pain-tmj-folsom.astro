@@ -18,8 +18,8 @@ import type { ImageMetadata } from 'astro';
  *   src/assets/pages/jaw-tmj/tmj-joint-masseter-temporalis-pterygoid-anatomy.jpg
  *   src/assets/pages/jaw-tmj/jaw-neck-fascial-chain-anatomy.jpg
  *   src/assets/pages/jaw-tmj/rolfing-jaw-masseter-work-supine.jpg
- *   src/assets/pages/jaw-tmj/rolfing-neck-suboccipital-work-supine.jpg
- *   src/assets/pages/jaw-tmj/rolfing-shoulder-upper-rib-work-sidelying.jpg
+ *   src/assets/pages/jaw-tmj/rolfing-jaw-both-hands-work-supine.jpg
+ *   src/assets/pages/jaw-tmj/rolfing-jaw-closeup-work-supine.jpg
  *   src/assets/pages/jaw-tmj/jaw-neck-shoulder-whole-body-closer.jpg
  *
  * Social image (same pattern as the other og files):
@@ -87,17 +87,41 @@ const images: Slot[] = [
     loading: 'lazy',
   },
   {
-    id: 'suboccipital',
-    file: 'rolfing-neck-suboccipital-work-supine.jpg',
-    alt: 'Ryan working at the base of a client’s skull and neck.',
+    id: 'jaw-both-hands',
+    file: 'rolfing-jaw-both-hands-work-supine.jpg',
+    alt: 'Ryan standing at the head of the table with both hands on the jaw of a client lying on his back.',
+    sizes: '(min-width: 768px) 36rem, calc(100vw - 2.5rem)',
+    className: 'h-auto w-full rounded-[1.5rem]',
+    loading: 'lazy',
+  },
+  {
+    id: 'jaw-closeup',
+    file: 'rolfing-jaw-closeup-work-supine.jpg',
+    alt: 'Close-up of Ryan’s hands pressing along both sides of the jaw of a client lying on his back.',
     sizes: contentSizes,
     className: 'aspect-[3/2] w-full rounded-[1.5rem] object-cover',
     loading: 'lazy',
   },
   {
-    id: 'ribs',
-    file: 'rolfing-shoulder-upper-rib-work-sidelying.jpg',
-    alt: 'Ryan pressing his fists into the shoulder and upper ribs of a client lying on his side.',
+    id: 'skull-model',
+    file: 'rolfing-jaw-skull-model-seated-client.jpg',
+    alt: 'Ryan holding a skull model while a seated client touches the side of her own jaw.',
+    sizes: contentSizes,
+    className: 'aspect-[3/2] w-full rounded-[1.5rem] object-cover',
+    loading: 'lazy',
+  },
+  {
+    id: 'neck-shoulder-sidelying',
+    file: 'rolfing-neck-shoulder-work-sidelying.jpg',
+    alt: 'Ryan’s hands working on the neck and shoulder of a client lying on her side.',
+    sizes: contentSizes,
+    className: 'aspect-[3/2] w-full rounded-[1.5rem] object-cover',
+    loading: 'lazy',
+  },
+  {
+    id: 'session-supine',
+    file: 'rolfing-jaw-session-supine-gloved.jpg',
+    alt: 'A client resting on her back on the table while Ryan stands at the head of the table wearing black gloves.',
     sizes: contentSizes,
     className: 'aspect-[3/2] w-full rounded-[1.5rem] object-cover',
     loading: 'lazy',
@@ -121,7 +145,21 @@ function slot(id: string): Slot {
 const hero = slot('hero');
 const joint = slot('joint');
 const fascia = slot('fascia');
-const handsOn = [slot('masseter'), slot('suboccipital'), slot('ribs')];
+// Real session photos, each shown on its own in a different part of the page.
+//   masseter       = Susan, Nicolette 9046, black-glove intraoral work (landscape 3:2)
+//   jaw-closeup    = Jonathan, MSH 138, close-up of both hands along the jaw (landscape 3:2)
+//   jaw-both-hands = Jonathan, MSH 137, both hands on the jaw (portrait 2:3)
+//   skull-model    = Ryan holding a skull model, seated client touching her own jaw (landscape 3:2)
+//   neck-shoulder-sidelying = Susan on her side, Ryan’s hands at her neck and shoulder (landscape 3:2)
+//   session-supine = Susan on her back, Ryan gloved at the head of the table (landscape 3:2)
+// To move a photo, change the id on the right. Susan (masseter) stays first.
+// Keep at least one paragraph of text between any two photos.
+const susanPhoto = slot('masseter');              // right after the intro/price block
+const jointSectionTopPhoto = slot('skull-model'); // "How the jaw joint and its muscles work", between its two paragraphs
+const jointSectionPhoto = slot('jaw-closeup');    // "How the jaw joint and its muscles work", after its second paragraph
+const neckSectionPhoto = slot('neck-shoulder-sidelying'); // "How the jaw connects to the neck", after its paragraphs
+const patternsSectionPhoto = slot('jaw-both-hands');      // "Common patterns Ryan looks for", after its paragraphs
+const sessionSectionPhoto = slot('session-supine');       // "What a jaw-focused session can include", after its paragraph
 const closer = slot('closer');
 
 const siteOrigin = 'https://ryansrolfing.com';
@@ -245,7 +283,35 @@ const schema = [
 ];
 ---
 <Layout title={title} description={description} image={socialImage} schema={schema}>
-  <nav aria-label="Breadcrumb" class="px-5 pt-8">
+  <section class="jaw-hero relative isolate" aria-labelledby="jaw-hero-title">
+    {hero.src && (
+      <div class="jaw-hero-media relative aspect-[4/3] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
+        <SessionPhoto
+          src={hero.src}
+          alt={hero.alt}
+          sizes="100vw"
+          class="jaw-hero-img h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    )}
+    <div class="jaw-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 md:h-[640px] md:py-0">
+      <div class="w-full md:max-w-[580px]">
+        <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Jaw tension and TMJ patterns</p>
+        <h1 id="jaw-hero-title" class="mt-4 text-4xl leading-tight text-[#2f2a24] sm:text-5xl md:mt-5 lg:text-6xl">Rolfing for Jaw Pain &amp; TMJ Tension in Folsom</h1>
+        <p class="mt-4 text-lg text-[#545454] md:text-xl">Ryan Caputi, Certified Rolfer</p>
+        <a
+          class="mt-7 inline-block w-full rounded-full bg-[#8b642f] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#6d4e25] sm:w-auto"
+          href={bookingUrl('rolfing-for-jaw-pain-tmj-folsom')}
+        >
+          Book a session
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Breadcrumb" class="px-5 pt-6">
     <ol class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 text-sm text-[#545454]">
       <li>
         <a class="hover:text-[#8b642f]" href="/">Home</a>
@@ -257,45 +323,35 @@ const schema = [
     </ol>
   </nav>
 
-  <article class="px-5 py-20 md:py-28">
-    <div class:list={['mx-auto max-w-6xl', hero.src && 'md:grid md:grid-cols-2 md:items-center md:gap-12']}>
-      <div class:list={[!hero.src && 'mx-auto max-w-3xl']}>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Jaw tension and TMJ patterns</p>
-        <h1 class="mt-5 text-5xl leading-tight md:text-7xl">Rolfing for Jaw Pain &amp; TMJ Tension in Folsom</h1>
-        <p class="mt-4 text-lg text-[#545454]">Ryan Caputi, Certified Rolfer</p>
-        <p class="mt-2 text-sm text-[#545454]">
-          Last updated <time datetime="2026-12-08">December 8, 2026</time>
-        </p>
-        <ConditionLead
-          reviewId="masooda-ibrahimi"
-          bookingContent="rolfing-for-jaw-pain-tmj-folsom"
-          buttonClass="bg-[#8b642f] hover:bg-[#6d4e25]"
-        />
-        <p class="mt-7 text-xl leading-9 text-[#545454]/85">
-          Jaw tension rarely lives in the jaw alone. Clenching, headaches, neck tightness, breath holding, shoulder strain, and stress can all affect your jaw.
-        </p>
-        <p class="mt-6 text-xl leading-9 text-[#545454]/85">
-          This is specialized manual therapy for clenching patterns, jaw strain, temple tension, and the neck and shoulder relationships that often travel with TMJ-related discomfort. Many clients come to the office at 101 Parkshore Drive in Folsom after trying massage, chiropractic, a dental appliance, stretching, or physical therapy and still feeling stuck. Ryan looks at how the jaw, facial bones, skull bones, neck, shoulders, ribs, spine, breath, and nervous system relate to your specific jaw issues.
-        </p>
-        <h2 class="mt-10 text-3xl leading-tight text-[#545454]">Session length and price</h2>
-        <p class="mt-4 text-lg leading-8 text-[#545454]/85">
-          A specialized Rolfing session for the Jaw is $325. These sessions range from 60 to 90 minutes and end organically based on the goals for that day.
-          <a class="text-[#8b642f] underline underline-offset-4" href="/services/">Session types and current rates are on the services page.</a>
-        </p>
-      </div>
-      {hero.src && (
-        <figure>
-          <SessionPhoto
-            src={hero.src}
-            alt={hero.alt}
-            sizes={hero.sizes}
-            class={hero.className}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </figure>
-      )}
+  <article class="px-5 pb-20 pt-8 md:pb-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm text-[#545454]">
+        Last updated <time datetime="2026-12-08">December 8, 2026</time>
+      </p>
+      <ConditionLead
+        reviewId="masooda-ibrahimi"
+        bookingContent="rolfing-for-jaw-pain-tmj-folsom"
+        showButton={false}
+      />
+      <p class="mt-7 text-xl leading-9 text-[#545454]/85">
+        Jaw tension rarely lives in the jaw alone. Clenching, headaches, neck tightness, breath holding, shoulder strain, and stress can all affect your jaw.
+      </p>
+      <p class="mt-6 text-xl leading-9 text-[#545454]/85">
+        This is specialized manual therapy for clenching patterns, jaw strain, temple tension, and the neck and shoulder relationships that often travel with TMJ-related discomfort. Many clients come to the office at 101 Parkshore Drive in Folsom after trying massage, chiropractic, a dental appliance, stretching, or physical therapy and still feeling stuck. Ryan looks at how the jaw, facial bones, skull bones, neck, shoulders, ribs, spine, breath, and nervous system relate to your specific jaw issues.
+      </p>
+      <h2 class="mt-10 text-3xl leading-tight text-[#545454]">Session length and price</h2>
+      <p class="mt-4 text-lg leading-8 text-[#545454]/85">
+        A specialized Rolfing session for the Jaw is $325. These sessions range from 60 to 90 minutes and end organically based on the goals for that day.
+        <a class="text-[#8b642f] underline underline-offset-4" href="/services/">Session types and current rates are on the services page.</a>
+      </p>
     </div>
+
+    {susanPhoto.src && (
+      <figure class="mx-auto mt-14 max-w-6xl">
+        <SessionPhoto src={susanPhoto.src} alt={susanPhoto.alt} sizes="(min-width: 1200px) 72rem, calc(100vw - 2.5rem)" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" loading="lazy" />
+        <figcaption class="mt-3 text-sm leading-6 text-[#545454]">Gloved work inside the mouth reaches jaw muscles that outside work can't, and it's essential for fully addressing TMJ.</figcaption>
+      </figure>
+    )}
 
     <div class="mx-auto mt-16 max-w-3xl space-y-12 text-lg leading-9 text-[#545454]/85">
       <section>
@@ -313,9 +369,19 @@ const schema = [
         <p class="mt-5">
           The jaw joint is the temporomandibular joint (the acronym is TMJ). It is the place where the lower jaw meets the temporal bone of the skull. The rounded end of the jaw, the condyle, sits against a socket in that bone. A small articular disc lies between them so the jaw can hinge and also slide as it opens.
         </p>
+        {jointSectionTopPhoto.src && (
+          <figure class="mt-8">
+            <SessionPhoto src={jointSectionTopPhoto.src} alt={jointSectionTopPhoto.alt} sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" loading="lazy" />
+          </figure>
+        )}
         <p class="mt-5">
           A few muscles move that joint. The masseter is the thick muscle at the angle of the jaw, the one you can feel bunch up when you clench. The temporalis spreads over the temple and helps close the jaw. Deeper in, the medial pterygoid helps close the jaw and move it side to side, and the lateral pterygoid helps the jaw move forward and helps it open.
         </p>
+        {jointSectionPhoto.src && (
+          <figure class="mt-8">
+            <SessionPhoto src={jointSectionPhoto.src} alt={jointSectionPhoto.alt} sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" loading="lazy" />
+          </figure>
+        )}
         {joint.src && (
           <figure class="mt-8">
             <SessionPhoto src={joint.src} alt={joint.alt} sizes={joint.sizes} class={joint.className} loading="lazy" />
@@ -338,6 +404,11 @@ const schema = [
             <figcaption class="mt-3 text-sm leading-6 text-[#545454]">{fascia.caption}</figcaption>
           </figure>
         )}
+        {neckSectionPhoto.src && (
+          <figure class="mt-8">
+            <SessionPhoto src={neckSectionPhoto.src} alt={neckSectionPhoto.alt} sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" loading="lazy" />
+          </figure>
+        )}
       </section>
 
       <section>
@@ -348,6 +419,11 @@ const schema = [
         <p class="mt-5">
           This can include hands-on work inside the mouth (with medical gloves on), soft tissue work around the neck, shoulders, chest, ribs, scalp, face, and upper back.
         </p>
+        {patternsSectionPhoto.src && (
+          <figure class="mt-8">
+            <SessionPhoto src={patternsSectionPhoto.src} alt={patternsSectionPhoto.alt} sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)" class="h-auto w-full rounded-[1.5rem]" loading="lazy" />
+          </figure>
+        )}
       </section>
 
       <section>
@@ -355,11 +431,11 @@ const schema = [
         <p class="mt-5">
           Ryan will use medical grade gloves to work on jaw related tissues inside the mouth, as well as addressing the mobility of facial bones affecting the jaw. Ryan may use slow pressure along the jaw and temple, at the base of the skull and upper neck, and through the shoulders, upper ribs, chest, and upper back. The same session can include simple attention to breathing, where the jaw rests, and how the head balances on the neck.
         </p>
-        {handsOn.map((photo) => photo.src && (
+        {sessionSectionPhoto.src && (
           <figure class="mt-8">
-            <SessionPhoto src={photo.src} alt={photo.alt} sizes={photo.sizes} class={photo.className} loading="lazy" />
+            <SessionPhoto src={sessionSectionPhoto.src} alt={sessionSectionPhoto.alt} sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)" class="h-auto w-full rounded-[1.5rem]" loading="lazy" />
           </figure>
-        ))}
+        )}
       </section>
 
       <section>
@@ -453,3 +529,20 @@ const schema = [
     </section>
   </article>
 </Layout>
+
+<style is:global>
+  /* Hero picture fills its frame so object-position can keep the face on the right. */
+  .jaw-hero-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .jaw-hero-img {
+    object-position: 88% 40%;
+  }
+  @media (min-width: 768px) {
+    .jaw-hero-img {
+      object-position: 100% 32%;
+    }
+  }
+</style>

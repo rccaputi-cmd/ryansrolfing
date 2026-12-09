@@ -12,18 +12,22 @@ interface Props {
    * Pass a darker gold when white text on #c4924a fails contrast.
    */
   buttonClass?: string;
+  /** Set false to render only the review quote (when the Book button is placed elsewhere). */
+  showButton?: boolean;
 }
 
-const { reviewId, bookingContent, buttonClass = "bg-[#c4924a] hover:bg-[#9b7139]" } = Astro.props;
+const { reviewId, bookingContent, buttonClass = "bg-[#c4924a] hover:bg-[#9b7139]", showButton = true } = Astro.props;
 const review = reviewsById([reviewId])[0];
 const href = bookingUrl(bookingContent);
 ---
 
 <div class="mt-6">
-  <a class:list={["inline-block rounded-full px-8 py-4 text-sm uppercase tracking-[0.18em] text-white transition", buttonClass]} href={href}>
-    Book a session
-  </a>
-  <figure class="mt-5 max-w-xl border-l-2 border-[#c4924a] pl-4">
+  {showButton && (
+    <a class:list={["inline-block rounded-full px-8 py-4 text-sm uppercase tracking-[0.18em] text-white transition", buttonClass]} href={href}>
+      Book a session
+    </a>
+  )}
+  <figure class:list={[showButton ? "mt-5" : "mt-0", "max-w-xl border-l-2 border-[#c4924a] pl-4"]}>
     <blockquote class="text-base leading-7 text-[#545454] md:text-lg md:leading-8">
       <p>“{review.quote}”</p>
     </blockquote>
