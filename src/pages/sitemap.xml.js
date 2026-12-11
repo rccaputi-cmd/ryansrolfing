@@ -2,17 +2,18 @@ const updated = '2026-10-15';
 const unchanged = '2026-05-27';
 const conditions = '2026-11-01';
 const jawUpdated = '2026-12-08';
+const sepUpdated = '2026-12-11';
 
 const pages = [
-  ['', '1.0', unchanged],
+  ['', '1.0', sepUpdated],
   ['method/', '0.9', updated],
   ['services/', '0.9', updated],
-  ['somatic-experiencing/', '0.9', updated],
-  ['craniosacral-therapy-folsom/', '0.9', updated],
+  ['somatic-experiencing/', '0.9', sepUpdated],
+  ['craniosacral-therapy-folsom/', '0.9', sepUpdated],
   ['neuroaffective-touch/', '0.85', updated],
-  ['about/', '0.7', updated],
+  ['about/', '0.7', sepUpdated],
   ['contact/', '0.8', updated],
-  ['faq/', '0.75', unchanged],
+  ['faq/', '0.75', sepUpdated],
   ['testimonials/', '0.75', unchanged],
   ['blog/', '0.7', unchanged],
   ['rolfing-for-jaw-pain-tmj-folsom/', '0.9', jawUpdated],

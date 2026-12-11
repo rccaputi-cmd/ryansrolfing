@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import SessionPhoto from '../components/SessionPhoto.astro';
-import heroDeer from '../assets/pages/somatic-experiencing/se-hero-meadow-deer-4x5.jpg';
 import deerSettled from '../assets/pages/somatic-experiencing/se-section-3-deer-settled-4x3.jpg';
 import orientingBird from '../assets/pages/somatic-experiencing/se-section-1-orienting-bird-4x3.jpg';
 import oakLight from '../assets/pages/somatic-experiencing/se-section-2-oak-light-4x3.jpg';
@@ -10,6 +9,23 @@ import loneOak from '../assets/pages/somatic-experiencing/se-card-lone-oak-4x5.j
 
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=101+Parkshore+Drive+Folsom+CA+95630';
 const bookUrl = bookingUrl('somatic-experiencing');
+const seiLearnMoreUrl = 'https://traumahealing.org';
+const seiProfileUrl = 'https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3';
+
+const sessionVideos = [
+  {
+    id: 'bjeJC86RBgE',
+    title: 'Ray’s Story',
+    caption: 'Peter Levine with Ray. From Somatic Experiencing International.',
+    note: 'This one includes Ray’s experience as a Marine. Give yourself a little time and space to watch.',
+  },
+  {
+    id: 'HuApa2qtBqI',
+    title: 'A live demo with Allison',
+    caption: 'Peter Levine with Allison. From The Embody Lab.',
+    note: 'A live session, so you can see the pace of the work.',
+  },
+];
 
 const experiences = [
   {
@@ -145,7 +161,7 @@ const schema = [
 ---
 <Layout
   title="Somatic Therapy in Folsom, CA | Somatic Experiencing"
-  description="Somatic therapy in Folsom, CA for stress, trauma, and overwhelm. Body-based Somatic Experiencing with Ryan Caputi. Book a first session online."
+  description="Somatic therapy in Folsom with Ryan Caputi, a Somatic Experiencing® Practitioner (SEP) who holds the SEP Certificate. Book a first session."
   image="/images/og/se-og-1200x630.jpg"
   schema={schema}
 >
@@ -156,19 +172,23 @@ const schema = [
         <h1 class="mt-5 text-5xl leading-tight md:text-7xl">A gentle, body-based way of working with stress and overwhelm</h1>
         <div class="prose mt-8 text-xl text-[#545454]/85">
           <p>Somatic Experiencing® is a gentle body-based way of working with stress and overwhelm. It’s about re-establishing the body’s ability to naturally discharge stress and overwhelm at a pace that doesn’t re-traumatize. We do this by learning the unspoken language of the body and re-establishing the mind-body connection. People also call this somatic therapy. The office is in <a href="/serving/folsom-rolfing/">Folsom</a>.</p>
+          <p class="mt-5">I’m a Somatic Experiencing® Practitioner (SEP). I hold the SEP Certificate from Somatic Experiencing International.</p>
           <p class="mt-5">SE sessions are available in person in Folsom or on Zoom.</p>
           <p class="mt-4 text-sm leading-6">
-            <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href="https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3" target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href={seiLearnMoreUrl} target="_blank" rel="noopener">Learn more about Somatic Experiencing®<span class="sr-only"> (opens in a new tab)</span></a>
+            <span class="mx-2 text-[#c4924a]" aria-hidden="true">·</span>
+            <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href={seiProfileUrl} target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a>
           </p>
         </div>
       </div>
-      <SessionPhoto
-        src={heroDeer}
-        alt="A deer standing calmly in a golden oak meadow at sunrise"
-        sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
+      <img
+        alt="Ryan Caputi standing outdoors among dry shrubs"
+        class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl"
+        src="/images/hero-outdoor.jpg"
+        width="1024"
+        height="1536"
         loading="eager"
         fetchpriority="high"
-        class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl"
       />
     </div>
   </section>
@@ -233,7 +253,7 @@ const schema = [
       <div class="prose mx-auto mt-12 max-w-6xl columns-1 gap-12 text-xl text-[#545454]/85 md:columns-2">
         <p><span class="text-[#545454]">Here’s the heart of it.</span> When stress hits, your nervous system ramps up. When the moment passes, it’s meant to come back down. Sometimes it stays ramped up instead.</p>
         <p>So we pay attention to the coming down. A breath comes easier. Muscles let go a little. Stress gets a bit easier to be with.</p>
-        <p>Someone trained in Somatic Experiencing learns to notice when your system starts to ramp up, and to help it come down in small steps (SE calls this titration). That way your system can relearn how to settle on its own.</p>
+        <p>An SE Practitioner learns to notice when your system starts to ramp up, and to help it come down in small steps (SE calls this titration). That way your system can relearn how to settle on its own.</p>
         <p>Your nervous system may already come down sometimes, after a good talk or a walk, without you noticing. In SE, we slow down and notice it on purpose. When you can feel it happen, you can start to learn it.</p>
         <p>This is something you feel, not just think. It’s a different kind of knowing than talking about it. Many people say it helps them feel more connected to themselves again.</p>
         <p>Over time, many people find they remember what settling feels like. It becomes a pattern your system can find again, in daily life too. Nothing is guaranteed, but that’s what we practice.</p>
@@ -290,6 +310,39 @@ const schema = [
     </div>
   </section>
 
+  <section class="border-b border-[#e8e1d7] bg-white px-5 py-20">
+    <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Real sessions</p>
+        <h2 class="mt-4 text-5xl md:text-6xl">See SE in action</h2>
+        <p class="mt-6 text-xl leading-9 text-[#545454]/85">These are real sessions with Peter Levine, who developed Somatic Experiencing®. Watching one can make the work easier to picture than reading about it.</p>
+      </div>
+      <div class="mt-12 grid gap-10 md:grid-cols-2">
+        {sessionVideos.map((video) => (
+          <figure>
+            <div class="overflow-hidden rounded-[1.5rem] bg-[#545454]">
+              <iframe
+                class="aspect-video w-full"
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <figcaption class="mt-4 text-center">
+              <p class="text-2xl text-[#545454]">{video.title}</p>
+              <p class="mt-2 text-base leading-7 text-[#545454]/80">{video.caption}</p>
+              <p class="mt-2 text-sm leading-6 text-[#545454]/70">{video.note}</p>
+              <a class="mt-3 inline-block text-sm text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="bg-white px-5 py-20">
     <div class="mx-auto max-w-6xl">
       <h2 class="text-center text-5xl md:text-6xl">What it’s like to work together</h2>
@@ -311,7 +364,7 @@ const schema = [
         <div class="prose mt-6 text-xl text-[#545454]/85">
           <p class="text-2xl leading-snug text-[#545454]">As your nervous system settles, many people notice some of these. Not everyone does, and nothing is guaranteed. You don’t have to feel any of them.</p>
           <p>A few honest notes. This isn’t a checklist or a test, and these signs can’t tell you what’s right or wrong with you. Calm and still isn’t always the same as settled, so we don’t try to look relaxed. A gentle shake can be a normal part of settling.</p>
-          <p>Part of my training is learning to catch small changes you may not have noticed yet, so you can start to notice them too.</p>
+          <p>I look for small changes you may not have noticed yet, so you can start to notice them too.</p>
           <p>The goal isn’t permanent calm. It’s a nervous system that gets better at coming back down on its own, with more room to move between the ups and the downs.</p>
         </div>
         <SessionPhoto

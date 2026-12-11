@@ -89,6 +89,7 @@ const localBusinessSchema = {
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "NeuroAffective Touch" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Craniosacral Therapy" } },
   ],
+  employee: { "@id": `${siteUrl}/#ryan-caputi` },
   sameAs: [
     "https://g.co/kgs/uVF626Q",
     "https://www.yelp.com/biz/ryans-rolfing-folsom",
@@ -96,7 +97,32 @@ const localBusinessSchema = {
   ],
 };
 
-const structuredData = jsonLdDocument([localBusinessSchema, schema]);
+const ryanSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteUrl}/#ryan-caputi`,
+  name: "Ryan Caputi",
+  url: `${siteUrl}/about/`,
+  image: `${siteUrl}/images/hero-outdoor.jpg`,
+  jobTitle: ["Certified Rolfer", "Somatic Experiencing® Practitioner (SEP)"],
+  description: "Somatic Experiencing® Practitioner (SEP) in Folsom, CA. He holds the SEP Certificate from Somatic Experiencing International.",
+  worksFor: { "@id": `${siteUrl}/#business` },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "SEP Certificate",
+    credentialCategory: "certificate",
+    recognizedBy: {
+      "@type": "Organization",
+      name: "Somatic Experiencing International",
+      url: "https://traumahealing.org",
+    },
+  },
+  sameAs: [
+    "https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3",
+  ],
+};
+
+const structuredData = jsonLdDocument([localBusinessSchema, ryanSchema, schema]);
 
 const nav = [
   { href: "/", label: "Home" },
@@ -254,6 +280,7 @@ const nav = [
             <p class="text-white">Connect</p>
             <a class="hover:text-white" href="mailto:info@ryansrolfing.com">info@ryansrolfing.com</a><br />
             <a class="hover:text-white" href={footerBookingUrl}>Book online</a><br />
+            <a class="hover:text-white" href="/somatic-experiencing/">Somatic Experiencing</a><br />
             <a class="hover:text-white" href="https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3" target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a><br />
             <a class="hover:text-white" href="/serving/folsom-rolfing/">Folsom</a> · <a class="hover:text-white" href="/blog/">Articles</a> · <a class="hover:text-white" href="/faq/">FAQ</a> · <a class="hover:text-white" href="/privacy/">Privacy</a> · <a class="hover:text-white" href="/craniosacral-therapy-folsom/">Craniosacral</a> · <a class="hover:text-white" href="/testimonials/">Reviews</a>
           </div>
