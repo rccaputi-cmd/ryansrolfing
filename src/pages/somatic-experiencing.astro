@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import SessionPhoto from '../components/SessionPhoto.astro';
+import YouTubeFacade from '../components/YouTubeFacade.astro';
 import deerSettled from '../assets/pages/somatic-experiencing/se-section-3-deer-settled-4x3.jpg';
 import orientingBird from '../assets/pages/somatic-experiencing/se-section-1-orienting-bird-4x3.jpg';
 import oakLight from '../assets/pages/somatic-experiencing/se-section-2-oak-light-4x3.jpg';
@@ -15,12 +16,14 @@ const seiProfileUrl = 'https://portal.traumahealing.org/s/find-a-practitioner?c_
 const sessionVideos = [
   {
     id: 'bjeJC86RBgE',
+    poster: '/images/somatic-experiencing/ray-story.jpg',
     title: 'Ray’s Story',
     caption: 'Peter Levine with Ray. From Somatic Experiencing International.',
     note: 'This one includes Ray’s experience as a Marine. Give yourself a little time and space to watch.',
   },
   {
     id: 'HuApa2qtBqI',
+    poster: '/images/somatic-experiencing/allison-demo.jpg',
     title: 'A live demo with Allison',
     caption: 'Peter Levine with Allison. From The Embody Lab.',
     note: 'A live session, so you can see the pace of the work.',
@@ -320,17 +323,7 @@ const schema = [
       <div class="mt-12 grid gap-10 md:grid-cols-2">
         {sessionVideos.map((video) => (
           <figure>
-            <div class="overflow-hidden rounded-[1.5rem] bg-[#545454]">
-              <iframe
-                class="aspect-video w-full"
-                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
+            <YouTubeFacade id={video.id} title={video.title} poster={video.poster} />
             <figcaption class="mt-4 text-center">
               <p class="text-2xl text-[#545454]">{video.title}</p>
               <p class="mt-2 text-base leading-7 text-[#545454]/80">{video.caption}</p>
