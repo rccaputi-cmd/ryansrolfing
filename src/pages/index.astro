@@ -52,39 +52,42 @@ const schema = [
 ];
 ---
 <Layout title="Rolfing Massage in Folsom, CA | Structural Bodywork" description="Certified Rolfer Ryan Caputi offers Rolfing massage — deep fascia bodywork, not a usual massage — and Somatic Experiencing in Folsom. Book a first session." schema={schema}>
-  <section class="px-5 py-16 md:py-24">
-   <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-    <div>
-     <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">
+  <!-- Hero styled like the Jaw Pain & TMJ page header: full-width image, text over the open left side on desktop, image on top and text below on mobile. -->
+  <section class="home-hero relative isolate" aria-labelledby="home-hero-title">
+   <div class="home-hero-media relative aspect-[4/3] w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+    <SessionPhoto
+     src={heroSession}
+     alt="Ryan working on a client's upper back during a Rolfing session"
+     sizes="100vw"
+     loading="eager"
+     fetchpriority="high"
+     class="home-hero-img h-full w-full object-cover"
+    />
+   </div>
+   <div class="home-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-12">
+    <div class="w-full lg:max-w-[400px]">
+     <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">
       Rolfing Structural Integration
      </p>
-     <h1 class="mt-5 text-5xl leading-tight md:text-7xl">
+     <h1 id="home-hero-title" class="mt-4 text-4xl leading-tight text-[#2f2a24] sm:text-5xl md:mt-5 lg:text-6xl">
       Put your body in good hands.
      </h1>
-     <p class="mt-8 max-w-xl text-xl leading-9 text-[#545454]/85">
+     <p class="mt-6 max-w-xl text-xl leading-9 text-[#545454]/85">
       Rolfing Structural Integration helps transform the factors that keep your body stuck in chronic pain and restricted movement patterns.
      </p>
      <p class="mt-5 max-w-xl text-xl leading-8 text-[#545454]">
       A session is hands-on work with your body’s structure and fascia to ease pain and help posture and movement. It usually runs 60 to 90 minutes and is $270.
      </p>
-     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+     <div class="mt-8 flex flex-col gap-3">
       <a class="rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139]" href={bookingUrl('home')}>
        Book a session
       </a>
-      <a class="rounded-full border border-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-[#545454] transition hover:bg-[#f8f6f2]" href="/method/">
+      <a class="rounded-full border border-[#c4924a] bg-white/80 px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-[#545454] transition hover:bg-white" href="/method/">
        Explore the method
       </a>
      </div>
      <GoogleRatingBadge class="mt-6" />
     </div>
-    <SessionPhoto
-     src={heroSession}
-     alt="Ryan working on a client's upper back during a Rolfing session"
-     sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
-     loading="eager"
-     fetchpriority="high"
-     class="aspect-[4/5] w-full rounded-t-full object-cover object-[46%_center] shadow-xl"
-    />
    </div>
   </section>
 
@@ -334,3 +337,22 @@ const schema = [
    </div>
   </section>
 </Layout>
+
+<style>
+  .home-hero-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .home-hero-img {
+    object-position: 54% 48%;
+  }
+  @media (min-width: 1024px) {
+    .home-hero-img {
+      object-position: 50% 46%;
+    }
+    .home-hero-copy {
+      background: linear-gradient(90deg, rgba(248, 246, 242, 0.94) 0%, rgba(248, 246, 242, 0.8) 26%, rgba(248, 246, 242, 0.18) 40%, rgba(248, 246, 242, 0) 50%);
+    }
+  }
+</style>
