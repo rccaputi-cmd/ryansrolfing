@@ -6,6 +6,8 @@ import ReviewQuoteList from '../components/ReviewQuoteList.astro';
 import ProcessSection from '../components/ProcessSection.astro';
 import TenSeriesSection from '../components/TenSeriesSection.astro';
 import ClientExperiencePhotos from '../components/ClientExperiencePhotos.astro';
+import SessionPhoto from '../components/SessionPhoto.astro';
+import heroSession from '../assets/pages/photos/rolfing-session-upper-back.jpg';
 import { googleReviews, homepageQuotes } from '../data/google-reviews';
 
 const schema = [
@@ -50,22 +52,22 @@ const schema = [
 ];
 ---
 <Layout title="Rolfing Massage in Folsom, CA | Structural Bodywork" description="Certified Rolfer Ryan Caputi offers Rolfing massage — deep fascia bodywork, not a usual massage — and Somatic Experiencing in Folsom. Book a first session." schema={schema}>
-  <section class="bg-white">
-   <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 md:grid-cols-[.95fr_1.05fr] md:gap-12 md:py-24">
-    <div class="order-2 md:order-1">
+  <section class="px-5 py-16 md:py-24">
+   <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+    <div>
      <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">
       Rolfing Structural Integration
      </p>
-     <h1 class="mt-5 text-6xl leading-none tracking-tight md:text-8xl">
+     <h1 class="mt-5 text-5xl leading-tight md:text-7xl">
       Put your body in good hands.
      </h1>
-     <p class="mt-7 max-w-xl text-2xl leading-9 text-[#545454]/85">
+     <p class="mt-8 max-w-xl text-xl leading-9 text-[#545454]/85">
       Rolfing Structural Integration helps transform the factors that keep your body stuck in chronic pain and restricted movement patterns.
      </p>
-     <p class="mt-5 hidden max-w-xl text-xl leading-8 text-[#545454] md:block">
+     <p class="mt-5 max-w-xl text-xl leading-8 text-[#545454]">
       A session is hands-on work with your body’s structure and fascia to ease pain and help posture and movement. It usually runs 60 to 90 minutes and is $270.
      </p>
-     <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       <a class="rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139]" href={bookingUrl('home')}>
        Book a session
       </a>
@@ -73,19 +75,16 @@ const schema = [
        Explore the method
       </a>
      </div>
-     <GoogleRatingBadge class="mt-8" />
+     <GoogleRatingBadge class="mt-6" />
     </div>
-    <div class="order-1 md:order-2">
-     <a class="block rounded-t-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8b642f]" href={bookingUrl('home-hero')} aria-label="Book a session">
-      <img alt="Ryan Caputi smiling while working with a client on the treatment table" class="aspect-[4/5] w-full rounded-t-full object-cover object-bottom shadow-xl" src="/images/hero-session.jpg" width="1067" height="1600"/>
-     </a>
-     <p class="mt-5 text-lg leading-8 text-[#545454] md:hidden">
-      A session is hands-on work with your body’s structure and fascia to ease pain and help posture and movement. It usually runs 60 to 90 minutes and is $270.
-     </p>
-     <a class="mt-4 block w-full rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b642f] md:hidden" href={bookingUrl('home-hero-mobile')}>
-      Book a session
-     </a>
-    </div>
+    <SessionPhoto
+     src={heroSession}
+     alt="Ryan working on a client's upper back during a Rolfing session"
+     sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
+     loading="eager"
+     fetchpriority="high"
+     class="aspect-[4/5] w-full rounded-t-full object-cover object-[46%_center] shadow-xl"
+    />
    </div>
   </section>
 
