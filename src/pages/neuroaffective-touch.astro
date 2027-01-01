@@ -3,10 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import SessionPhoto from '../components/SessionPhoto.astro';
 import { getImage } from 'astro:assets';
-import heroTouch from '../assets/pages/neuroaffective-touch/nat-section-3-cupped-stone-4x3.jpg';
-import nest from '../assets/pages/neuroaffective-touch/nat-section-1-nest-4x3.jpg';
-import moss from '../assets/pages/neuroaffective-touch/nat-section-2-moss-granite-4x3.jpg';
-import natoma from '../assets/pages/neuroaffective-touch/nat-card-natoma-mist-4x5.jpg';
+import heroTouch from '../assets/pages/neuroaffective-touch/nat-hero-nest-egg-16x9.jpg';
+import heroTouchMobile from '../assets/pages/neuroaffective-touch/nat-hero-nest-egg-4x3.jpg';
+import infantHand from '../assets/pages/neuroaffective-touch/nat-section-infant-hand-4x3.jpg';
+import sessionTouch from '../assets/pages/neuroaffective-touch/nat-section-hand-upper-back-4x3.jpg';
+import cocoon from '../assets/pages/neuroaffective-touch/nat-section-cocoon-amber-4x3.jpg';
+import river from '../assets/pages/neuroaffective-touch/nat-card-river-warm-4x5.jpg';
 import portrait from '../assets/pages/photos/ryan-portrait-studio.jpg';
 
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=101+Parkshore+Drive+Folsom+CA+95630';
@@ -128,8 +130,8 @@ const schema = [
   },
 ];
 
-const heroDesktop = await getImage({ src: heroTouch, format: 'webp', width: 1200, quality: 82 });
-const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, quality: 82 });
+const heroDesktop = await getImage({ src: heroTouch, format: 'webp', width: 1600, quality: 82 });
+const heroMobile = await getImage({ src: heroTouchMobile, format: 'webp', width: 900, quality: 82 });
 ---
 <Layout
   title="Trauma-Informed Bodywork in Folsom, CA | NeuroAffective Touch® | Ryan’s Rolfing"
@@ -143,7 +145,7 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
         <source media="(min-width: 1024px)" srcset={heroDesktop.src} />
         <img
           src={heroMobile.src}
-          alt="Two hands gently cupping a smooth stone by a stream"
+          alt="Two hands gently holding a small nest with a pale egg"
           width={heroMobile.attributes.width}
           height={heroMobile.attributes.height}
           loading="eager"
@@ -179,8 +181,8 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
         </div>
       </div>
       <SessionPhoto
-        src={nest}
-        alt="A small bird's nest held in the fork of a mossy branch"
+        src={infantHand}
+        alt="A tiny infant hand curled around an adult finger"
         sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
         class="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
       />
@@ -219,6 +221,12 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
         <h2 class="mt-4 text-5xl md:text-6xl">What a session is like</h2>
         <p class="mt-6 text-xl leading-9 text-[#545454]/85">You stay clothed. Touch is optional. You choose where, how light, and how long. You can stop anytime.</p>
       </div>
+      <SessionPhoto
+        src={sessionTouch}
+        alt="A still hand resting on a clothed upper back"
+        sizes="(min-width: 768px) 48rem, calc(100vw - 2.5rem)"
+        class="mx-auto mt-10 aspect-[4/3] w-full max-w-3xl rounded-[1.5rem] object-cover"
+      />
       <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {session.map((step) => (
           <article class="border-t border-[#c4924a] bg-white p-6">
@@ -260,8 +268,8 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
   <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20">
     <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
       <SessionPhoto
-        src={moss}
-        alt="Soft moss growing over a granite boulder"
+        src={cocoon}
+        alt="A cream blanket folded into a soft resting cocoon in warm light"
         sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
         class="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
       />
@@ -327,8 +335,8 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
         <a class="mt-6 inline-block bg-[#f8f6f2] px-4 py-3 text-[#545454] hover:text-[#c4924a]" href={mapsUrl}>101 Parkshore Drive, Folsom, CA 95630</a>
       </div>
       <SessionPhoto
-        src={natoma}
-        alt="Morning mist over a calm river with trees along the bank"
+        src={river}
+        alt="Warm light on a quiet river with smooth stones"
         sizes="(min-width: 768px) 36vw, calc(100vw - 2.5rem)"
         class="aspect-[4/5] h-full w-full object-cover md:min-h-[420px]"
       />
@@ -359,7 +367,7 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
     height: 100%;
   }
   .nat-hero .nat-hero-img {
-    object-position: 70% 48%;
+    object-position: 50% 48%;
   }
   .nat-close h2 {
     color: #fff;
@@ -395,7 +403,7 @@ const heroMobile = await getImage({ src: heroTouch, format: 'webp', width: 900, 
       z-index: 2;
     }
     .nat-hero .nat-hero-img {
-      object-position: 88% 46%;
+      object-position: 78% 50%;
     }
   }
 </style>
