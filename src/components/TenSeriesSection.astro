@@ -16,7 +16,7 @@ import integration from '../assets/ten-series/10-integration.jpg';
  * Sessions 1–10 use the approved anatomy plates in src/assets (served as responsive WebP).
  */
 const intro = [
-  "But the Ten Series is the most complete way to experience Rolfing: a structured process for reorganizing the whole body over time. Each session has a purpose, and each step builds on the one before it.",
+  "The Ten Series is the most complete way to experience Rolfing: a structured process for reorganizing the whole body over time. Each session has a purpose, and each step builds on the one before it.",
 ];
 
 type Session = {
@@ -112,8 +112,7 @@ const imageSizes = "(min-width: 1024px) 220px, (min-width: 640px) 46vw, calc(100
 
 <section class="border-t border-[#e8e1d7] bg-white px-5 py-20" aria-labelledby="ten-series-heading">
   <div class="mx-auto max-w-4xl text-center">
-    <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">The Ten-Series</p>
-    <h2 id="ten-series-heading" class="mt-4 text-5xl md:text-6xl">The Ten Sessions of Rolfing</h2>
+    <h2 id="ten-series-heading" class="text-5xl md:text-6xl">The Ten Sessions of Rolfing</h2>
     <div class="prose mx-auto mt-6 max-w-3xl text-xl text-[#545454]/85">
       {intro.map((paragraph) => <p>{paragraph}</p>)}
     </div>
