@@ -14,13 +14,16 @@ import AboutIntro from './AboutIntro.astro';
       decoding="async"
     />
     <div>
-      <h2 id="about-ryan-heading" class="text-5xl md:text-6xl">About Ryan</h2>
+      <h2 id="about-ryan-heading" class="about-ryan-heading text-5xl md:text-6xl">Ryan</h2>
       <div class="prose mt-8 text-xl text-[#545454]/85">
         <AboutIntro />
       </div>
-      <a class="mt-8 inline-block text-lg text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href="/about/">
-        More about Ryan
-      </a>
     </div>
   </div>
 </section>
+
+<style>
+  .about-ryan-heading {
+    color: #8b642f;
+  }
+</style>

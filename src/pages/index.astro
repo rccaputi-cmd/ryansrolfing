@@ -12,46 +12,53 @@ import heroSession from '../assets/pages/photos/rolfing-session-upper-back.jpg';
 import { googleReviews, homepageQuotes, reviewsById } from '../data/google-reviews';
 
 const heroReview = reviewsById(['matthew'])[0];
+const faqBookingUrl = bookingUrl('home-faq');
+
+const homepageFaqs = [
+  {
+    question: "Can Rolfing help with my pain?",
+    answer: "Yes. Rolfing gets people out of pain. I work with back pain, sciatica, neck and shoulder pain, plantar fasciitis, TMJ, and migraines. I look at the larger pattern around the pain, not only the spot that hurts.",
+  },
+  {
+    question: "How is Rolfing different from massage?",
+    answer: "Rolfing works the fascia to reorganize the whole body’s alignment and how it moves in gravity. I look at the body as interconnected, and I’m trained to see patterns and where pain is coming from, not just where it shows up. Massage mostly targets muscle tension and relaxation.",
+  },
+  {
+    question: "Does Rolfing hurt?",
+    answer: "Rolfing does not have to be painful. Sensation can be strong or specific, but the work should be collaborative and responsive. I adjust pressure and pacing based on your body and feedback.",
+  },
+  {
+    question: "How many sessions will I need?",
+    answer: "The Ten Series is the most complete way to experience Rolfing. Many people come for fewer sessions, and some start with one session for a specific issue. The right path depends on your goals, history, and how your body responds.",
+  },
+  {
+    question: "What should I wear?",
+    answer: "Wear comfortable clothing that allows movement and body assessment. Athletic shorts, a sports bra, or fitted but comfortable garments usually work well. Choose what feels appropriate and workable for you.",
+  },
+  {
+    question: "How long is a session and what does it cost?",
+    answer: "A Rolfing session is $270. Sessions range from 60 to 90 minutes and end when the work for that day is complete.",
+  },
+  {
+    question: "Are you accepting new clients?",
+    answer: "Yes. New clients are welcome. The easiest way to get started is to book online.",
+    bookLink: true,
+  },
+];
 
 const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Rolfing Structural Integration?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Rolfing Structural Integration is a form of structural bodywork that works with fascia, posture, breath, movement, and whole-body organization. It is often used by people seeking help with chronic pain, restricted movement, postural strain, or a deeper sense of embodiment."
-        }
+    "mainEntity": homepageFaqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
       },
-      {
-        "@type": "Question",
-        "name": "How is Rolfing different from massage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Massage often focuses on relaxation and muscle tension. Rolfing looks at whole-body patterns: how the feet, legs, pelvis, ribs, spine, breath, and old injuries influence each other in gravity and movement."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where is Ryan’s Rolfing located?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ryan’s Rolfing is located at 101 Parkshore Drive in Folsom, California, serving clients from Folsom, El Dorado Hills, Shingle Springs, Cameron Park, Placerville, El Dorado County, and Sacramento."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Ryan offer Somatic Experiencing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Ryan is a Somatic Experiencing® Practitioner (SEP) and holds the SEP Certificate. He offers Somatic Experiencing for stress, trauma, overwhelm, boundaries, and nervous-system regulation, alongside his Rolfing Structural Integration practice. SE sessions are available in person in Folsom or on Zoom."
-        }
-      }
-    ]
-  }
+    })),
+  },
 ];
 ---
 <Layout title="Rolfing Massage in Folsom, CA | Structural Bodywork" description="Certified Rolfer Ryan Caputi offers Rolfing massage — deep fascia bodywork, not a usual massage — and Somatic Experiencing in Folsom. Book a first session." schema={schema}>
@@ -162,58 +169,25 @@ const schema = [
      Common questions before starting
     </h2>
     <div class="mt-10 divide-y divide-[#e8e1d7] border-y border-[#e8e1d7]">
-     <details class="group py-6">
-      <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
-       <span class="flex items-center justify-between gap-6">
-        What is Rolfing Structural Integration?
-        <span class="text-[#c4924a] transition group-open:rotate-45">
-         +
+     {homepageFaqs.map((faq) => (
+      <details class="group py-6">
+       <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
+        <span class="flex items-center justify-between gap-6">
+         {faq.question}
+         <span class="text-[#c4924a] transition group-open:rotate-45">
+          +
+         </span>
         </span>
-       </span>
-      </summary>
-      <p class="mt-4 text-lg leading-8 text-[#545454]/80">
-       Rolfing Structural Integration is a form of structural bodywork that works with fascia, posture, breath, movement, and whole-body organization. It is often used by people seeking help with chronic pain, restricted movement, postural strain, or a deeper sense of embodiment.
-      </p>
-     </details>
-     <details class="group py-6">
-      <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
-       <span class="flex items-center justify-between gap-6">
-        How is Rolfing different from massage?
-        <span class="text-[#c4924a] transition group-open:rotate-45">
-         +
-        </span>
-       </span>
-      </summary>
-      <p class="mt-4 text-lg leading-8 text-[#545454]/80">
-       Massage often focuses on relaxation and muscle tension. Rolfing looks at whole-body patterns: how the feet, legs, pelvis, ribs, spine, breath, and old injuries influence each other in gravity and movement.
-      </p>
-     </details>
-     <details class="group py-6">
-      <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
-       <span class="flex items-center justify-between gap-6">
-        Where is Ryan’s Rolfing located?
-        <span class="text-[#c4924a] transition group-open:rotate-45">
-         +
-        </span>
-       </span>
-      </summary>
-      <p class="mt-4 text-lg leading-8 text-[#545454]/80">
-       Ryan’s Rolfing is located at 101 Parkshore Drive in Folsom, California, serving clients from Folsom, El Dorado Hills, Shingle Springs, Cameron Park, Placerville, El Dorado County, and Sacramento.
-      </p>
-     </details>
-     <details class="group py-6">
-      <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
-       <span class="flex items-center justify-between gap-6">
-        Does Ryan offer Somatic Experiencing?
-        <span class="text-[#c4924a] transition group-open:rotate-45">
-         +
-        </span>
-       </span>
-      </summary>
-      <p class="mt-4 text-lg leading-8 text-[#545454]/80">
-       Yes. Ryan is a Somatic Experiencing® Practitioner (SEP) and holds the SEP Certificate. He offers Somatic Experiencing for stress, trauma, overwhelm, boundaries, and nervous-system regulation, alongside his Rolfing Structural Integration practice. SE sessions are available in person in Folsom or on Zoom.
-      </p>
-     </details>
+       </summary>
+       <p class="mt-4 text-lg leading-8 text-[#545454]/80">
+        {faq.bookLink ? (
+         <>
+          Yes. New clients are welcome. The easiest way to get started is to <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href={faqBookingUrl}>book online</a>.
+         </>
+        ) : faq.answer}
+       </p>
+      </details>
+     ))}
     </div>
    </div>
   </section>

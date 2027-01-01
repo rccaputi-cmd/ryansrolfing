@@ -2,9 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import GoogleRatingBadge from '../components/GoogleRatingBadge.astro';
-import SessionPhoto from '../components/SessionPhoto.astro';
-import seCard from '../assets/pages/somatic-experiencing/se-card-lone-oak-4x5.jpg';
-import natCard from '../assets/pages/neuroaffective-touch/nat-card-natoma-mist-4x5.jpg';
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -15,16 +13,14 @@ const schema = [
         "position": 1,
         "item": {
           "@type": "Service",
-          "name": "Individual Rolfing Sessions",
-          "description": "Try Rolfing, work on a particular issue, or receive maintenance to keep your body healthy and feeling good.",
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
+          "name": "Rolfing Session",
+          "description": "Rolfing sessions range from 60 to 90 minutes and end organically based on the goals for that day.",
+          "offers": {
+            "@type": "Offer",
+            "price": "270",
+            "priceCurrency": "USD",
+            "name": "Rolfing Session"
+          },
           "provider": {
             "@id": "https://ryansrolfing.com/#business"
           }
@@ -35,16 +31,15 @@ const schema = [
         "position": 2,
         "item": {
           "@type": "Service",
-          "name": "Rolfing Ten Series",
-          "description": "For people who want to invest in their health and body in a big way — the pinnacle sequence of Rolfing Structural Integration.",
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
+          "name": "Specialized session for TMJ and/or headache/migraine issues",
+          "description": "Specialized session for TMJ and/or headache/migraine issues, $325, 60 to 90 minutes.",
+          "url": "https://ryansrolfing.com/rolfing-for-jaw-pain-tmj-folsom/",
+          "offers": {
+            "@type": "Offer",
+            "price": "325",
+            "priceCurrency": "USD",
+            "name": "Specialized session for TMJ and/or headache/migraine issues, 60 to 90 minutes"
+          },
           "provider": {
             "@id": "https://ryansrolfing.com/#business"
           }
@@ -55,16 +50,15 @@ const schema = [
         "position": 3,
         "item": {
           "@type": "Service",
-          "name": "Somatic Experiencing",
-          "description": "A gentle, body-based way of working with stress and overwhelm. SE sessions are available in person in Folsom or on Zoom.",
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
+          "name": "Somatic Experiencing Session (50 minutes)",
+          "description": "Somatic Experiencing session, 50 minutes.",
+          "url": "https://ryansrolfing.com/somatic-experiencing/",
+          "offers": {
+            "@type": "Offer",
+            "price": "230",
+            "priceCurrency": "USD",
+            "name": "Somatic Experiencing Session, 50 minutes"
+          },
           "provider": {
             "@id": "https://ryansrolfing.com/#business"
           }
@@ -75,64 +69,15 @@ const schema = [
         "position": 4,
         "item": {
           "@type": "Service",
-          "name": "NeuroAffective Touch",
-          "description": "Slow, clothed, consent-based touch. We talk first. You decide where, how much, and when to stop.",
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
-          "provider": {
-            "@id": "https://ryansrolfing.com/#business"
-          }
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "item": {
-          "@type": "Service",
-          "name": "Craniosacral Therapy",
-          "description": "Light, quiet hands-on work alongside Rolfing and Somatic Experiencing. Ryan has completed Upledger Craniosacral Therapy Levels 1 and 2.",
-          "url": "https://ryansrolfing.com/craniosacral-therapy-folsom/",
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
-          "provider": {
-            "@id": "https://ryansrolfing.com/#business"
-          }
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 6,
-        "item": {
-          "@type": "Service",
-          "name": "Specialized Rolfing session for the jaw (TMJ)",
-          "description": "Specialized Rolfing session for the jaw (TMJ), $325, 60 to 90 minutes.",
-          "url": "https://ryansrolfing.com/rolfing-for-jaw-pain-tmj-folsom/",
+          "name": "Somatic Experiencing Session (75 minutes)",
+          "description": "Somatic Experiencing session, 75 minutes.",
+          "url": "https://ryansrolfing.com/somatic-experiencing/",
           "offers": {
             "@type": "Offer",
-            "price": "325",
+            "price": "270",
             "priceCurrency": "USD",
-            "name": "Specialized Rolfing session for the jaw (TMJ), 60 to 90 minutes"
+            "name": "Somatic Experiencing Session, 75 minutes"
           },
-          "areaServed": [
-            "Folsom",
-            "El Dorado Hills",
-            "Shingle Springs",
-            "Cameron Park",
-            "Placerville",
-            "Sacramento"
-          ],
           "provider": {
             "@id": "https://ryansrolfing.com/#business"
           }
@@ -142,117 +87,54 @@ const schema = [
   }
 ];
 ---
-<Layout title="Rolfing, Somatic Experiencing & NeuroAffective Touch in Folsom, CA | Ryan’s Rolfing" description="Folsom, CA. Book Rolfing Structural Integration, the Rolfing Ten Series, Somatic Experiencing, and NeuroAffective Touch with Ryan Caputi." schema={schema}>
+<Layout title="Pricing | Ryan’s Rolfing" description="Session prices for Rolfing, jaw and TMJ sessions, and Somatic Experiencing with Ryan Caputi in Folsom, CA." schema={schema}>
   <section class="px-5 py-20 md:py-28">
-   <div class="mx-auto max-w-4xl text-center">
-    <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">
-     Services in Folsom, CA
-    </p>
-    <h1 class="mt-5 text-6xl leading-none md:text-8xl">
-     Choose the right starting point.
-    </h1>
-    <p class="mt-6 text-xl leading-9 text-[#545454]/85">
-     Sessions are at <a class="underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href="https://www.google.com/maps/search/?api=1&query=101+Parkshore+Drive+Folsom+CA+95630">101 Parkshore Drive, Folsom, CA 95630</a>, near Lake Natoma and the American River Parkway. Easy to reach from El Dorado Hills, Cameron Park, Orangevale, and Roseville.
-    </p>
-   </div>
-   <div class="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-4">
-    <a class="flex flex-col border-t border-[#c4924a] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/method/">
-     <h2 class="text-4xl">
-      Individual Rolfing Sessions
-     </h2>
-     <p class="mt-5 leading-8 text-[#545454]/80">
-      Try Rolfing, work on a particular issue, or receive maintenance to keep your body healthy and feeling good.
-     </p>
-    </a>
-    <a class="flex flex-col border-t border-[#c4924a] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/method/">
-     <h2 class="text-4xl">
-      Rolfing Ten Series
-     </h2>
-     <p class="mt-5 leading-8 text-[#545454]/80">
-      For people who want to invest in their health and body in a big way — the pinnacle sequence of Rolfing Structural Integration.
-     </p>
-    </a>
-    <a class="flex flex-col overflow-hidden border-t border-[#c4924a] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/somatic-experiencing/">
-     <SessionPhoto src={seCard} alt="A lone oak standing in a green field under a blue sky" sizes="(min-width: 1280px) 22vw, (min-width: 768px) 45vw, calc(100vw - 2.5rem)" class="aspect-[4/5] w-full object-cover" />
-     <div class="p-7">
-      <h2 class="text-4xl">
-       Somatic Experiencing
-      </h2>
-      <p class="mt-5 leading-8 text-[#545454]/80">
-       A gentle, body-based way of working with stress and overwhelm. SE sessions are available in person in Folsom or on Zoom.
-      </p>
-     </div>
-    </a>
-    <a class="flex flex-col overflow-hidden border-t border-[#c4924a] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/neuroaffective-touch/">
-     <SessionPhoto src={natCard} alt="Morning mist over a calm river with trees along the bank" sizes="(min-width: 1280px) 22vw, (min-width: 768px) 45vw, calc(100vw - 2.5rem)" class="aspect-[4/5] w-full object-cover" />
-     <div class="p-7">
-      <h2 class="text-4xl">
-       NeuroAffective Touch
-      </h2>
-      <p class="mt-5 leading-8 text-[#545454]/80">
-       Slow, clothed, consent-based touch. We talk first. You decide where, how much, and when to stop.
-      </p>
-     </div>
-    </a>
-    <a class="flex flex-col border-t border-[#c4924a] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/craniosacral-therapy-folsom/">
-     <h2 class="text-4xl">
-      Craniosacral Therapy
-     </h2>
-     <p class="mt-5 leading-8 text-[#545454]/80">
-      Light, quiet hands-on work alongside Rolfing and Somatic Experiencing. Ryan has completed Upledger Craniosacral Therapy Levels 1 and 2.
-     </p>
-    </a>
-    <a class="flex flex-col border-t border-[#c4924a] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md" href="/rolfing-for-jaw-pain-tmj-folsom/">
-     <h2 class="text-4xl">
-      Jaw &amp; TMJ
-     </h2>
-     <p class="mt-5 leading-8 text-[#545454]/80">
-      Specialized Rolfing session for the jaw (TMJ), $325, 60 to 90 minutes.
-     </p>
-    </a>
-   </div>
-   <!-- Pricing -->
-   <div class="mx-auto mt-16 max-w-3xl text-center">
-    <h2 class="text-4xl">
+   <div class="mx-auto max-w-3xl">
+    <h1 class="pricing-heading text-center text-5xl md:text-6xl">
      Pricing
-    </h2>
-    <div class="mt-6 space-y-1 text-xl">
-     <p>
-      <strong>
-       Rolfing Session:
-      </strong>
-      $270
-     </p>
-     <p class="mt-1 text-[#545454]/80">
-      No package deals available at this time.
-     </p>
-     <p class="mt-1 text-lg text-[#545454]/85">
-      Rolfing sessions range from 60 to 90 minutes and end organically based on the goals for that day.
-     </p>
-     <p class="mt-4">
-      <strong>
-       <a class="underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href="/rolfing-for-jaw-pain-tmj-folsom/">Specialized Rolfing session for the jaw (TMJ)</a>:
-      </strong>
-      $325
-      <span class="text-base text-[#545454]/70">
+    </h1>
+    <div class="mt-8 space-y-8 text-center">
+     <div>
+      <p class="text-xl leading-8 text-[#545454]">
+       <span class="price-line">
+        <span>Rolfing Session:</span>
+        <span class="text-3xl text-[#545454]">$270</span>
+       </span>
+      </p>
+      <p class="mt-2 text-lg leading-8 text-[#545454]/85">
+       No package deals available at this time.
+      </p>
+      <p class="mt-1 text-lg leading-8 text-[#545454]/85">
+       Rolfing sessions range from 60 to 90 minutes and end organically based on the goals for that day.
+      </p>
+     </div>
+     <div>
+      <p class="text-xl leading-8 text-[#545454]">
+       <span class="price-line">
+        <span>Specialized session for TMJ and/or headache/migraine issues:</span>
+        <span class="text-3xl text-[#545454]">$325</span>
+       </span>
+      </p>
+      <p class="mt-2 text-lg leading-8 text-[#545454]/85">
        (60 to 90 minutes)
-      </span>
-     </p>
-     <p class="mt-4">
-      <strong>
-       Somatic Experiencing Session:
-      </strong>
-      $230
-      <span class="text-base text-[#545454]/70">
-       (50 minutes)
-      </span>
-     </p>
-     <p class="mt-1">
-      <strong>
-       Somatic Experiencing Session (75 minutes):
-      </strong>
-      $270
-     </p>
+      </p>
+     </div>
+     <div>
+      <p class="text-xl leading-8 text-[#545454]">
+       <span class="price-line">
+        <span>Somatic Experiencing Session (50 minutes):</span>
+        <span class="text-3xl text-[#545454]">$230</span>
+       </span>
+      </p>
+     </div>
+     <div>
+      <p class="text-xl leading-8 text-[#545454]">
+       <span class="price-line">
+        <span>Somatic Experiencing Session (75 minutes):</span>
+        <span class="text-3xl text-[#545454]">$270</span>
+       </span>
+      </p>
+     </div>
     </div>
    </div>
    <div class="mx-auto mt-12 max-w-3xl rounded-3xl bg-[#f8f6f2] p-7 text-center">
@@ -269,3 +151,14 @@ const schema = [
    </div>
   </section>
 </Layout>
+
+<style>
+  .pricing-heading {
+    color: #8b642f;
+  }
+  .price-line {
+    text-decoration: underline;
+    text-decoration-color: #c4924a;
+    text-underline-offset: 0.18em;
+  }
+</style>
