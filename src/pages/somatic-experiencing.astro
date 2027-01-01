@@ -192,7 +192,7 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
     </div>
     <div class="se-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-0">
       <div class="w-full lg:max-w-[28rem] xl:max-w-[580px]">
-        <h1 id="se-hero-title" class="se-hero-title uppercase tracking-[0.18em] text-[#8b642f]">Somatic Experiencing® · Folsom, CA</h1>
+        <h1 id="se-hero-title" class="se-hero-title uppercase tracking-[0.18em] text-[#8b642f]">Somatic Experiencing®<span class="se-hero-place">Folsom, CA</span></h1>
         <div class="prose mt-5 text-xl text-[#545454]">
           <p>Somatic Experiencing® is a gentle body-based way of working with stress and overwhelm. It’s about re-establishing the body’s ability to naturally discharge stress and overwhelm at a pace that doesn’t re-traumatize.</p>
           <p class="mt-4 text-sm leading-6">
@@ -449,6 +449,9 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
     font-weight: 400;
     font-size: 2rem;
     line-height: 1.15;
+  }
+  .se-hero-place {
+    display: block;
   }
   @media (min-width: 640px) {
     .se-hero-title { font-size: 2.5rem; }
