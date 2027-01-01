@@ -1,0 +1,26 @@
+---
+import AboutIntro from './AboutIntro.astro';
+---
+
+<section class="border-t border-[#e8e1d7] bg-white px-5 py-20" aria-labelledby="about-ryan-heading">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[.9fr_1.1fr]">
+    <img
+      alt="Ryan Caputi standing on a trail"
+      class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl"
+      src="/images/hero-outdoor.jpg"
+      width="1024"
+      height="1536"
+      loading="lazy"
+      decoding="async"
+    />
+    <div>
+      <h2 id="about-ryan-heading" class="text-5xl md:text-6xl">About Ryan</h2>
+      <div class="prose mt-8 text-xl text-[#545454]/85">
+        <AboutIntro />
+      </div>
+      <a class="mt-8 inline-block text-lg text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href="/about/">
+        More about Ryan
+      </a>
+    </div>
+  </div>
+</section>
