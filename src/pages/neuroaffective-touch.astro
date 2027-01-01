@@ -2,9 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import SessionPhoto from '../components/SessionPhoto.astro';
-import heroHands from '../assets/pages/neuroaffective-touch/nat-section-3-cupped-stone-4x3.jpg';
-import nest from '../assets/pages/neuroaffective-touch/nat-section-1-nest-4x3.jpg';
-import riverStone from '../assets/pages/neuroaffective-touch/nat-hero-river-stones-4x5.jpg';
+import heroNurture from '../assets/pages/neuroaffective-touch/nat-hero-nurture-nest.jpg';
+import earlyImprint from '../assets/pages/neuroaffective-touch/nat-early-imprint-hands.jpg';
+import perinatalHands from '../assets/pages/neuroaffective-touch/nat-perinatal-belly-hands.jpg';
+import clothedTouch from '../assets/pages/neuroaffective-touch/nat-session-clothed-touch.jpg';
 import natoma from '../assets/pages/neuroaffective-touch/nat-card-natoma-mist-4x5.jpg';
 import portrait from '../assets/pages/photos/ryan-portrait-studio.jpg';
 
@@ -175,11 +176,11 @@ const schema = [
   schema={schema}
 >
   <section class="nat-hero relative isolate" aria-labelledby="nat-hero-title">
-    <div class="nat-hero-media relative aspect-[16/10] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:left-[40%] lg:right-0 lg:aspect-auto lg:w-auto">
+    <div class="nat-hero-media relative aspect-[4/3] w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
       <SessionPhoto
-        src={heroHands}
-        alt="Two warm hands gently cupping a smooth river stone above calm water"
-        sizes="(min-width: 1024px) 62vw, 100vw"
+        src={heroNurture}
+        alt="Two gentle hands in soft cream knit cuffs cradling a small woven nest holding a smooth pale stone in warm amber light"
+        sizes="100vw"
         loading="eager"
         fetchpriority="high"
         quality={85}
@@ -230,8 +231,8 @@ const schema = [
   <section class="border-b border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20 md:py-24" aria-labelledby="what-is-nat-heading">
     <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[.92fr_1.08fr] lg:gap-16">
       <SessionPhoto
-        src={nest}
-        alt="A small bird's nest held securely in the fork of a mossy branch"
+        src={earlyImprint}
+        alt="A tiny newborn hand curled gently around one calm adult finger resting on warm cream knit fabric in soft golden light"
         sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
         class="aspect-[4/3] w-full rounded-[1.25rem] object-cover"
       />
@@ -281,10 +282,25 @@ const schema = [
           </div>
         ))}
       </div>
-      <div class="mx-auto mt-2 max-w-3xl border-t border-[#e8e1d7] pt-10 text-center">
-        <p class="text-xl leading-9 text-[#545454]">
-          You don’t need a diagnosis or the right words for what you’ve been through. Wanting to feel steadier and more at ease in your body is enough.
-        </p>
+      <div class="mx-auto mt-6 grid max-w-5xl items-center gap-10 border-t border-[#e8e1d7] pt-14 md:grid-cols-[1.05fr_.95fr] lg:gap-14">
+        <div>
+          <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Before we had words</p>
+          <h3 class="mt-3 text-3xl leading-snug text-[#545454] md:text-4xl">
+            Early imprints live in the body.
+          </h3>
+          <p class="mt-5 text-xl leading-9 text-[#545454]/85">
+            Some patterns begin very early — during pregnancy, birth, or infancy, long before you have clear memories of what happened. Even when you can’t point to a single event, your body remembers what it felt like to be held, rushed, or left on your own.
+          </p>
+          <p class="mt-4 text-xl leading-9 text-[#545454]">
+            You don’t need a diagnosis or the right words for what you’ve been through. Wanting to feel steadier and more at ease in your body is enough.
+          </p>
+        </div>
+        <SessionPhoto
+          src={perinatalHands}
+          alt="Clothed expectant parent's hands resting gently over their belly in a warm cream knit sweater bathed in amber window light"
+          sizes="(min-width: 768px) 40vw, calc(100vw - 2.5rem)"
+          class="aspect-[4/3] w-full rounded-[1.25rem] object-cover"
+        />
       </div>
     </div>
   </section>
@@ -304,10 +320,10 @@ const schema = [
       <div class="mt-14 grid items-start gap-12 md:grid-cols-[.82fr_1.18fr] lg:gap-16">
         <div>
           <SessionPhoto
-            src={riverStone}
-            alt="A smooth river stone resting steadily in clear shallow water"
+            src={clothedTouch}
+            alt="A practitioner's still, open hand resting gently on the shoulder of a fully clothed adult wearing a warm cream sweater in sunlit stillness"
             sizes="(min-width: 768px) 34vw, calc(100vw - 2.5rem)"
-            class="aspect-[4/5] w-full rounded-[1.25rem] object-cover"
+            class="aspect-[3/4] w-full rounded-[1.25rem] object-cover"
           />
           <p class="mt-5 text-base leading-7 text-[#545454]/80">
             What you notice varies. Many people feel warmth, a deeper breath, softening tension, emotion, or nothing much at all. There’s no right way to feel, and nothing is guaranteed.
@@ -536,7 +552,7 @@ const schema = [
     height: 100%;
   }
   .nat-hero-img {
-    object-position: 50% 48%;
+    object-position: 94% 50%;
   }
   .nat-hero-title {
     color: #8b642f;
@@ -578,18 +594,17 @@ const schema = [
       pointer-events: none;
       background: linear-gradient(
         90deg,
-        #f8f6f2 0%,
-        #f8f6f2 39%,
-        rgba(248, 246, 242, 0.95) 45%,
-        rgba(248, 246, 242, 0.5) 54%,
-        rgba(248, 246, 242, 0) 65%
+        rgba(248, 246, 242, 0.92) 0%,
+        rgba(248, 246, 242, 0.78) 32%,
+        rgba(248, 246, 242, 0.32) 45%,
+        rgba(248, 246, 242, 0) 58%
       );
     }
     .nat-hero-copy {
       z-index: 2;
     }
     .nat-hero-img {
-      object-position: 58% 48%;
+      object-position: 82% 50%;
     }
     .nat-hero-title {
       font-size: 2.85rem;
