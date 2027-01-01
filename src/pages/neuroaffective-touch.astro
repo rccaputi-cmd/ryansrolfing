@@ -1,24 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { bookingUrl } from '../lib/booking';
-import GoogleRatingBadge from '../components/GoogleRatingBadge.astro';
 import SessionPhoto from '../components/SessionPhoto.astro';
-import heroStones from '../assets/pages/neuroaffective-touch/nat-hero-river-stones-4x5.jpg';
-import nest from '../assets/pages/neuroaffective-touch/nat-section-1-nest-4x3.jpg';
-import moss from '../assets/pages/neuroaffective-touch/nat-section-2-moss-granite-4x3.jpg';
-import cuppedStone from '../assets/pages/neuroaffective-touch/nat-section-3-cupped-stone-4x3.jpg';
-import natoma from '../assets/pages/neuroaffective-touch/nat-card-natoma-mist-4x5.jpg';
+import { bookingUrl } from '../lib/booking';
+import { googleReviews } from '../data/google-reviews';
+import heldStone from '../assets/pages/neuroaffective-touch/nat-hero-held-stone-warm-4x3.jpg';
+import nest from '../assets/pages/neuroaffective-touch/nat-section-nest-warm-4x3.jpg';
+import natomaMist from '../assets/pages/neuroaffective-touch/nat-close-natoma-mist-warm-4x5.jpg';
 import portrait from '../assets/pages/photos/ryan-portrait-studio.jpg';
 
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=101+Parkshore+Drive+Folsom+CA+95630';
 const heroBookUrl = bookingUrl('neuroaffective-touch');
 const closeBookUrl = bookingUrl('neuroaffective-touch-close');
+const natLearnMoreUrl = 'https://neuroaffectivetouch.com/about/what-is-neuroaffective-touch/';
+const sepProfileUrl = 'https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3';
 
-const facts = [
-  { title: 'You stay clothed', text: 'Always.' },
-  { title: 'Touch is optional', text: 'We can stay with talking and body awareness.' },
-  { title: 'You choose', text: 'Where, how light, how long.' },
-  { title: 'Stop anytime', text: 'Say so, or use your signal.' },
+const focusClass = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8b642f]';
+const linkClass = `text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a] ${focusClass}`;
+const bookClass = `rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139] ${focusClass}`;
+const headingClass = 'nat-heading text-balance text-[2.625rem] leading-[1.1] md:text-6xl md:leading-[1.08]';
+
+const nameParts = [
+  { part: 'Neuro', meaning: 'Your nervous system.' },
+  { part: 'Affective', meaning: 'Your feelings.' },
+  { part: 'Touch', meaning: 'A light, steady hand, only where you’ve said yes.' },
+];
+
+const earlyExperiences = [
+  {
+    title: 'Developmental trauma',
+    lines: ['Stress that started when you were young and went on for a while.', 'There may not be one event you can point to.'],
+  },
+  {
+    title: 'Attachment wounds',
+    lines: ['Times when the people you needed were hard to reach, hard to trust, or not there.'],
+  },
+  {
+    title: 'Pre- and perinatal trauma',
+    lines: ['What happened before, during, or soon after birth.', 'Fetal distress, birth trauma, early surgeries.'],
+  },
 ];
 
 const recognize = [
@@ -29,81 +48,68 @@ const recognize = [
   'You understand your history well, and your body still reacts.',
 ];
 
-const session = [
+const steps = [
   {
-    when: 'About 10 min',
-    title: 'Before we start',
-    text: 'We talk about what you’d like, what feels okay, and what doesn’t. I explain how touch works in this session.',
+    title: 'We talk first',
+    text: 'You tell me what you’d like, what feels okay, and what doesn’t. I explain how touch works in the session.',
   },
   {
-    when: 'Together',
-    title: 'Choosing the touch',
-    text: 'We agree on where, how light, and how long. We agree on a word or signal you can use to pause. You’re clothed.',
+    title: 'We choose together',
+    text: 'We agree on where, how light, and how long. We pick a word or a signal you can use to pause.',
   },
   {
-    when: 'About 30 min',
-    title: 'The work',
-    text: 'Often a still, steady hand on a shoulder, the back, the belly, or the legs. You may feel warmth, heaviness, tingling, emotion, nothing at all. We check in often.',
+    title: 'The work is quiet',
+    text: 'Often it’s a still, steady hand on your shoulder, back, belly, or legs. You may feel warmth, heaviness, tingling, emotion, or nothing at all. I check in often.',
   },
   {
-    when: 'About 10 min',
-    title: 'Landing',
-    text: 'We come back to the room. We notice what’s here. You leave steady.',
+    title: 'We take time to land',
+    text: 'We come back to the room and notice what’s here. You leave steady.',
   },
 ];
 
-const touchFaqs = [
+const prices = [
+  { length: '50 minutes', price: '$230' },
+  { length: '75 minutes', price: '$270' },
+];
+
+const promises = [
+  { title: 'You stay clothed', text: 'Always. Wear something comfortable.' },
+  { title: 'Touch is optional', text: 'We can stay with talking and body awareness.' },
+  { title: 'You choose', text: 'Where, how light, how long.' },
+  { title: 'Stop anytime', text: 'Say so, or use your signal. You never have to explain.' },
+];
+
+const faqs = [
   {
     q: 'Do I have to be touched?',
     a: 'No. It’s optional. We can begin with conversation and body awareness, and we can stay there.',
   },
   {
-    q: 'What kind of touch?',
-    a: 'Light or still contact, not deep tissue. No kneading.',
+    q: 'What kind of touch is it?',
+    a: 'Light or still contact. No kneading and no deep pressure. It’s only where you’ve said yes, often the shoulders, back, belly, or legs.',
   },
   {
-    q: 'Where?',
-    a: 'Only where you’ve said yes. Often shoulders, back, belly, or legs.',
+    q: 'Do I have to tell my whole story?',
+    a: 'No. I need a general sense of what brought you in. A headline is enough, and you set the pace. Some of this goes back to before you had words, and that’s okay. We follow what your body is doing now.',
   },
   {
-    q: 'What if I want to stop?',
-    a: 'Say so, or use your signal. We stop. You never have to explain.',
-  },
-  {
-    q: 'Is this like massage?',
-    a: 'It’s not. Massage works on muscle. This is more about listening, support, and how your nervous system responds to contact.',
-  },
-];
-
-const bookFaqs = [
-  { q: 'Do I need to tell my story?', a: 'No. A few words is plenty.' },
-  {
-    q: 'Do I need to have "trauma"?',
-    a: 'No. Many people come simply because they want to feel safer and more at ease in their body.',
+    q: 'How is this different from massage?',
+    a: 'Massage works on muscle. This is more about listening, support, and how your nervous system responds to contact.',
   },
   {
     q: 'Is it therapy?',
-    a: 'It’s somatic bodywork and nervous-system support. I don’t diagnose. It can sit alongside therapy with a licensed therapist.',
+    a: 'It’s somatic bodywork and nervous-system support. I don’t diagnose, and it isn’t psychotherapy. It can sit alongside your work with a licensed therapist. That’s often the best setup.',
   },
-  { q: 'How many sessions?', a: 'It varies. Many people begin with a few and see how it feels.' },
-  { q: 'Cost?', a: 'Ask me, or see current options when you book.' },
+  {
+    q: 'Can we meet on Zoom?',
+    a: 'The hands-on part is in person, at my office in Folsom. Somatic Experiencing® sessions are available in person or on Zoom.',
+  },
+  {
+    q: 'How many sessions will I need?',
+    a: 'It varies. Many people begin with a few and see how it feels.',
+  },
 ];
 
-const notices = [
-  'you feel a bit more supported',
-  'your breath gets easier',
-  'tension softens',
-  'you feel more of your body',
-  'boundaries become clearer',
-];
-
-const doors = [
-  { label: 'Rolfing', text: 'Structure and movement.', href: '/method/' },
-  { label: 'Somatic Experiencing®', text: 'Stress and survival responses.', href: '/somatic-experiencing/' },
-  { label: 'NeuroAffective Touch®', text: 'How you take in support and contact.', href: '/neuroaffective-touch/' },
-];
-
-const faqs = [...touchFaqs, ...bookFaqs];
 const areaServed = ['Folsom', 'El Dorado Hills', 'Cameron Park', 'Orangevale', 'Roseville'];
 
 const schema = [
@@ -133,257 +139,311 @@ const schema = [
   image="/images/og/nat-og-1200x630.jpg"
   schema={schema}
 >
-  <section class="px-5 py-16 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-      <div>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">NeuroAffective Touch® · Folsom, CA</p>
-        <h1 class="mt-5 text-5xl leading-tight md:text-7xl">Touch that asks first, and listens.</h1>
-        <div class="prose mt-8 text-xl text-[#545454]/85">
-          <p>Slow, clothed, and always your call. We talk first. You decide where, how much, and when to stop.</p>
-          <p>For many people, the first lessons about safety come through the body. NeuroAffective Touch® is a way of working with that early layer, using gentle, consented touch and plenty of listening.</p>
-        </div>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a class="rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139]" href={heroBookUrl}>Book a session</a>
-          <a class="rounded-full border border-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-[#545454] transition hover:bg-[#f8f6f2]" href="/contact/">Ask a question</a>
-        </div>
-        <p class="mt-5 text-sm uppercase tracking-[0.16em] text-[#545454]">Clothed · Touch optional</p>
-        <p class="mt-3 text-lg leading-8 text-[#545454]/85">Never touched before? We can start with talking only.</p>
-        <p class="mt-6 max-w-xl border-l border-[#c4924a] bg-[#f8f6f2] px-5 py-4 text-lg leading-8">
-          <span class="block text-sm uppercase tracking-[0.16em] text-[#c4924a]">Your first session</span>
-          Nothing happens in your first session you haven’t said yes to. We can stop anytime, and you’re never expected to book again.
-        </p>
-        <GoogleRatingBadge class="mt-6" />
-        <p class="mt-4 text-lg">
-          <a class="underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href="/testimonials/">Read client stories</a>
-        </p>
-        <p class="mt-6 max-w-xl border-t border-[#e8e1d7] pt-5 text-lg leading-8 text-[#545454]/80">
-          <span class="text-[#545454]">Scope note:</span> I’m a bodyworker. I don’t diagnose or provide psychotherapy, and this isn’t a substitute for medical or mental health care. I’m happy to work alongside your therapist or doctor. I’m trained in NeuroAffective Touch® (Foundation Training).
-        </p>
-      </div>
+  <!-- Same banner pattern as the homepage and SE page: text over the open left side on desktop, image on top and text below on mobile. -->
+  <section class="nat-banner nat-banner-hero" aria-labelledby="nat-title">
+    <div class="nat-banner-media">
       <SessionPhoto
-        src={heroStones}
-        alt="A smooth river stone resting in clear, shallow water"
-        sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
+        src={heldStone}
+        alt="Two cupped hands holding a smooth, wet stone beside a river"
+        sizes="(min-width: 1024px) 68vw, 100vw"
         loading="eager"
         fetchpriority="high"
-        class="aspect-[4/5] w-full rounded-t-full object-cover shadow-xl"
+        quality={85}
+        class="nat-banner-img"
       />
     </div>
-    <p class="mx-auto mt-10 max-w-3xl text-xl leading-9 text-[#545454]/85">
-      <span class="text-[#545454]">Is this massage?</span> No kneading, no deep pressure. Mostly listening.
-    </p>
+    <div class="mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-14">
+      <div class="w-full lg:max-w-[27rem] xl:max-w-[32rem]">
+        <h1 id="nat-title" class="nat-title">NeuroAffective Touch®{' '}<span class="nat-title-place">Folsom, CA</span></h1>
+        <p class="mt-6 font-display text-[1.75rem] leading-tight">Touch that asks first, and listens.</p>
+        <p class="mt-4 max-w-[28rem] text-pretty text-xl leading-9 text-[#545454] lg:max-w-[25.5rem] xl:max-w-[28rem]">A slow, gentle way of working with what your body learned early on, sometimes before you had words. You stay clothed. We talk first. You decide where, how light, and when to stop.</p>
+        <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <a class={bookClass} href={heroBookUrl}>Book a session</a>
+          <a class:list={[linkClass, 'self-center text-lg']} href="/contact/">Ask me a question</a>
+        </div>
+        <p class="mt-6 text-center text-base leading-7 text-[#545454] sm:text-left">On the booking page, choose <span class="whitespace-nowrap">a Somatic Experiencing® session.</span></p>
+      </div>
+    </div>
   </section>
 
-  <section class="border-y border-[#e8e1d7] bg-white">
-    <div class="mx-auto grid max-w-6xl sm:grid-cols-2 lg:grid-cols-4">
-      {facts.map((fact) => (
-        <div class="border-t border-[#e8e1d7] px-6 py-6 sm:border-t-0 sm:border-l sm:first:border-l-0">
-          <p class="font-display text-2xl text-[#545454]">{fact.title}</p>
-          <p class="mt-1 text-lg leading-7 text-[#545454]/80">{fact.text}</p>
+  <section class="border-t border-[#e8e1d7] bg-white px-5 py-16 md:py-28" aria-labelledby="nat-what">
+    <div class="mx-auto max-w-4xl text-center">
+      <h2 id="nat-what" class={headingClass}>What is NeuroAffective Touch®?</h2>
+      <p class="mx-auto mt-8 max-w-3xl text-pretty text-xl leading-9 text-[#545454]/85">Long before we have words, we learn about safety through our bodies. How we’re held. How we’re soothed. For many people, those first lessons are still there.</p>
+      <p class="mx-auto mt-5 max-w-3xl text-pretty text-xl leading-9 text-[#545454]/85">NeuroAffective Touch® is a way of working with that early layer. I use light, steady contact, and I pay attention to how your body responds to being supported. I don’t push, and I don’t try to fix.</p>
+    </div>
+    <dl class="mx-auto mt-12 grid max-w-5xl divide-y divide-[#e8e1d7] border-y border-[#e8e1d7] text-center md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+      {nameParts.map((item) => (
+        <div class="px-6 py-7 md:px-8 md:py-11">
+          <dt class="font-display text-4xl">{item.part}</dt>
+          <dd class="mx-auto mt-2 max-w-[16rem] text-balance text-xl leading-8 text-[#545454]/85 md:mt-3">{item.meaning}</dd>
         </div>
       ))}
-    </div>
-  </section>
-
-  <section class="border-b border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-      <SessionPhoto
-        src={nest}
-        alt="A small bird's nest held in the fork of a mossy branch"
-        sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
-        class="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
-      />
-      <div>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Why the name?</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Touch with listening in it.</h2>
-        <div class="prose mt-6 text-xl text-[#545454]/85">
-          <p><span class="text-[#545454]">Neuro</span> is your nervous system. <span class="text-[#545454]">Affective</span> is your feelings. NeuroAffective Touch pays attention to how those two talk to each other, and how touch can support that conversation. It was developed by Dr. Aline LaPierre.</p>
-          <p>We don’t push or fix. We pay attention to how your body responds to being supported.</p>
-          <p class="text-2xl leading-snug text-[#545454]">"Touch" is the tool. Attention is the practice.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-white px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-      <div class="md:order-2">
-        <SessionPhoto
-          src={moss}
-          alt="Soft moss growing over a granite boulder"
-          sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
-          class="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
-        />
-      </div>
-      <div class="md:order-1">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">When people reach out</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">You might recognize some of this.</h2>
-        <ul class="mt-6">
-          {recognize.map((item) => (
-            <li class="border-b border-[#e8e1d7] py-4 text-xl leading-8 text-[#545454]">{item}</li>
-          ))}
-        </ul>
-        <p class="mt-5 text-lg leading-8 text-[#545454]/75">Many people come for tension and pain too, and find it’s tied to how they’ve learned to brace.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20">
-    <div class="mx-auto max-w-6xl">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Your first session</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Slow, planned together, and steady.</h2>
-      </div>
-      <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-        {session.map((step) => (
-          <article class="border-t border-[#c4924a] bg-white p-6">
-            <p class="text-sm uppercase tracking-[0.16em] text-[#c4924a]">{step.when}</p>
-            <h3 class="mt-3 text-3xl">{step.title}</h3>
-            <p class="mt-4 text-lg leading-8 text-[#545454]/85">{step.text}</p>
-          </article>
-        ))}
-      </div>
-      <p class="mt-6 text-center text-lg text-[#545454]/75">Times are approximate.</p>
-      <p class="mx-auto mt-8 max-w-xl border-l border-[#c4924a] bg-white px-5 py-4 text-lg leading-8">
-        <span class="block text-sm uppercase tracking-[0.16em] text-[#c4924a]">Your first session</span>
-        Nothing happens in your first session you haven’t said yes to. We can stop anytime, and you’re never expected to book again.
+    </dl>
+    <div class="mx-auto mt-12 max-w-3xl text-center md:mt-14">
+      <p class="text-balance font-display text-3xl leading-snug">Touch is the tool. Attention is the practice.</p>
+      <p class="mt-5 text-base leading-7 text-[#545454]">
+        Developed by Dr. Aline LaPierre.
+        <a class:list={[linkClass, 'inline-block']} href={natLearnMoreUrl} target="_blank" rel="noopener">Learn more about NeuroAffective Touch®<span class="sr-only"> (opens in a new tab)</span></a>
       </p>
     </div>
   </section>
 
-  <section class="bg-white px-5 py-16">
-    <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-      <GoogleRatingBadge />
-      <a class="text-lg underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href="/testimonials/">Read client stories</a>
+  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-16 md:py-28" aria-labelledby="nat-who">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Who it’s for</p>
+      <h2 id="nat-who" class:list={[headingClass, 'mt-4']}>Early experiences people bring</h2>
+      <p class="mt-6 text-balance text-xl leading-9 text-[#545454]/85">These names can sound clinical. Here’s what I mean by them.</p>
+      <div class="nat-rule mt-12 border-b md:mt-14">
+        {earlyExperiences.map((item) => (
+          <div class="nat-rule border-t py-8 md:py-10">
+            <h3 class="text-3xl leading-snug">{item.title}</h3>
+            {item.lines.map((line) => (
+              <p class="mx-auto mt-3 max-w-[36rem] text-balance text-xl leading-8 text-[#545454]/85">{line}</p>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 text-pretty text-xl leading-9 text-[#545454]/85 md:mt-12">Not sure where yours fits, or it doesn’t fit anywhere? That’s okay. You don’t need a diagnosis. A general sense of what brought you in is enough, and you set the pace.</p>
     </div>
   </section>
 
-  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-2">
+  <section class="bg-white px-5 py-16 md:py-28" aria-labelledby="nat-recognize">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+      <SessionPhoto
+        src={nest}
+        alt="A small bird’s nest held in the fork of a mossy branch"
+        sizes="(min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
+        class="aspect-[4/3] w-full rounded-[1.5rem] object-cover lg:aspect-[4/5]"
+      />
       <div>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Touch questions, answered</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Nothing is assumed.</h2>
+        <h2 id="nat-recognize" class={headingClass}>You might recognize some of this</h2>
+        <ul class="mt-8 divide-y divide-[#e8e1d7] border-y border-[#e8e1d7]">
+          {recognize.map((item) => (
+            <li class="text-pretty py-5 font-display text-2xl leading-8 md:text-[1.625rem] md:leading-9">{item}</li>
+          ))}
+        </ul>
+        <p class="mt-7 text-pretty text-xl leading-9 text-[#545454]/85">Many people come for tension and pain too, and find it’s tied to how they’ve learned to brace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-16 md:py-28" aria-labelledby="nat-session">
+    <div class="mx-auto max-w-4xl">
+      <h2 id="nat-session" class:list={[headingClass, 'text-center']}>What a session is like</h2>
+      <p class="mt-5 text-center text-xl leading-9 text-[#545454]/85">It’s slow, and we plan it together.</p>
+      <ol class="nat-rule mt-12 border-b md:mt-14">
+        {steps.map((step, index) => (
+          <li class="nat-rule grid grid-cols-[1.25rem_1fr] items-baseline gap-x-4 gap-y-2 border-t py-7 md:grid-cols-[2.5rem_16rem_1fr] md:gap-x-6 md:py-9">
+            <span class="nat-step font-display text-2xl" aria-hidden="true">{index + 1}</span>
+            <h3 class="text-3xl leading-snug">{step.title}</h3>
+            <p class="col-start-2 text-pretty text-xl leading-8 text-[#545454]/85 md:col-start-3 md:leading-9">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-12 text-center md:mt-16">
+        <dl class="nat-rule mx-auto grid max-w-md grid-cols-2">
+          {prices.map((item, index) => (
+            <div class:list={['px-4', index > 0 && 'nat-rule border-l']}>
+              <dt class="text-sm uppercase tracking-[0.2em] text-[#8b642f]">{item.length}</dt>
+              <dd class="mt-2 font-display text-5xl">{item.price}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mx-auto mt-8 max-w-2xl text-balance text-xl leading-9 text-[#545454]/85">This work is part of my <a class={linkClass} href="/somatic-experiencing/">Somatic Experiencing®</a> sessions, in person in Folsom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white px-5 py-16 md:py-28" aria-labelledby="nat-yes">
+    <div class="mx-auto max-w-6xl text-center">
+      <h2 id="nat-yes" class:list={[headingClass, 'mx-auto max-w-3xl']}>Nothing happens that you haven’t said yes to.</h2>
+      <dl class="mt-12 grid divide-y divide-[#e8e1d7] border-y border-[#e8e1d7] md:mt-14 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        {promises.map((item) => (
+          <div class="px-5 py-7 lg:py-11">
+            <dt class="font-display text-3xl">{item.title}</dt>
+            <dd class="mx-auto mt-2 max-w-[17rem] text-balance text-lg leading-8 text-[#545454]/85 lg:mt-3">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-10 text-xl leading-9 text-[#545454]/85">And you’re never expected to book again.</p>
+    </div>
+  </section>
+
+  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-16 md:py-28" aria-labelledby="nat-ryan">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[.85fr_1.15fr] md:gap-12 lg:gap-20">
+      <div class="nat-portrait mx-auto w-full max-w-[26rem] overflow-hidden rounded-t-full shadow-xl">
         <SessionPhoto
-          src={cuppedStone}
-          alt="Two hands gently cupping a smooth stone by a stream"
-          sizes="(min-width: 768px) 40vw, calc(100vw - 2.5rem)"
-          class="mt-8 aspect-[4/3] w-full rounded-[1.5rem] object-cover"
+          src={portrait}
+          alt="Ryan Caputi smiling in his studio"
+          sizes="(min-width: 768px) 50vw, calc(130vw - 2.5rem)"
+          class="nat-portrait-img w-full object-cover"
         />
       </div>
       <div>
-        <div class="divide-y divide-[#e8e1d7] border-y border-[#e8e1d7]">
-          {touchFaqs.map((faq) => (
-            <details class="group py-6">
-              <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
-                <span class="flex items-center justify-between gap-6">
-                  {faq.q}
-                  <span class="text-[#c4924a] transition group-open:rotate-45">+</span>
-                </span>
-              </summary>
-              <p class="mt-4 text-lg leading-8 text-[#545454]/80">{faq.a}</p>
-            </details>
-          ))}
+        <h2 id="nat-ryan" class={headingClass}>Hi, I’m Ryan.</h2>
+        <div class="mt-7 space-y-5 text-pretty text-xl leading-9 text-[#545454]/85">
+          <p>I’m a Somatic Experiencing® Practitioner (SEP) and a Certified Rolfer. I completed the NeuroAffective Touch® Foundation Training. It deepened my Somatic Experiencing practice, and it strengthened my ability to work with developmental trauma, attachment wounds, and pre- and perinatal trauma.</p>
+          <p><a class={linkClass} href="/method/">Rolfing</a> works with structure and movement. <a class={linkClass} href="/somatic-experiencing/">Somatic Experiencing®</a> works with stress and survival responses. NeuroAffective Touch® is about how you take in support and contact. Often I blend them. Tell me what’s going on, and we’ll figure it out together.</p>
+          <p>I don’t diagnose, and I don’t provide psychotherapy. This work sits alongside medical and mental health care, not in place of it. If you have a therapist, I’m glad to work next to them.</p>
         </div>
-        <p class="mt-8 text-sm uppercase tracking-[0.28em] text-[#c4924a]">What to wear and bring</p>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          <li class="rounded-full border border-[#e8e1d7] bg-white px-4 py-2 text-[#545454]">Comfortable clothes</li>
-          <li class="rounded-full border border-[#e8e1d7] bg-white px-4 py-2 text-[#545454]">Water</li>
-          <li class="rounded-full border border-[#e8e1d7] bg-white px-4 py-2 text-[#545454]">Nothing to prepare</li>
-        </ul>
+        <p class="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+          <a class={linkClass} href={sepProfileUrl} target="_blank" rel="noopener">View my SEP profile<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class={linkClass} href={googleReviews.url} target="_blank" rel="noopener noreferrer">{googleReviews.rating.toFixed(1)} from {googleReviews.reviewCount} Google reviews<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-white px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-2">
-      <article class="border-t border-[#c4924a] bg-[#f8f6f2] p-8">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">What you might notice</p>
-        <h3 class="mt-4 text-4xl">Many people notice some of these. It varies.</h3>
-        <ul class="mt-6">
-          {notices.map((item) => (
-            <li class="border-b border-[#e8e1d7] py-3 text-xl leading-8 text-[#545454] last:border-b-0">{item}</li>
-          ))}
-        </ul>
-        <p class="mt-4 text-lg text-[#545454]/75">Nothing is guaranteed.</p>
-      </article>
-      <div>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">How it works with Rolfing and Somatic Experiencing</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Three doors into the same body.</h2>
-        <div class="mt-8 grid gap-4">
-          {doors.map((door) => (
-            <a class="border-t border-[#c4924a] bg-[#f8f6f2] p-5 transition hover:bg-white" href={door.href}>
-              <p class="text-sm uppercase tracking-[0.16em] text-[#c4924a]">{door.label}</p>
-              <p class="mt-2 text-xl text-[#545454]">{door.text}</p>
-            </a>
-          ))}
-        </div>
-        <p class="mt-6 text-xl leading-9 text-[#545454]/85">Which one fits best depends on you. Often I blend them. Tell me what’s going on, and we’ll figure it out together.</p>
-      </div>
-    </div>
-
-    <div class="mx-auto mt-16 grid max-w-6xl items-center gap-10 rounded-[1.5rem] border border-[#e8e1d7] bg-[#f8f6f2] p-6 md:grid-cols-[240px_1fr] md:p-8">
-      <SessionPhoto
-        src={portrait}
-        alt="Ryan Caputi in a studio portrait"
-        sizes="(min-width: 768px) 240px, calc(100vw - 5rem)"
-        class="mx-auto aspect-[4/5] w-full max-w-[280px] rounded-t-full object-cover"
-      />
-      <div>
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">About Ryan</p>
-        <h3 class="mt-3 text-4xl">Hi, I’m Ryan.</h3>
-        <p class="mt-4 text-xl leading-9 text-[#545454]/85">In my Folsom practice I work with Rolfing, Somatic Experiencing, and NeuroAffective Touch, slowly, with permission, and at your pace.</p>
-        <p class="mt-4 text-lg leading-8 text-[#545454]/80">I’m trained in NeuroAffective Touch® (Foundation Training).</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-y border-[#e8e1d7] bg-[#f8f6f2] px-5 py-20">
+  <section class="bg-white px-5 py-16 md:py-28" aria-labelledby="nat-faq">
     <div class="mx-auto max-w-3xl">
-      <div class="text-center">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">More questions</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Before you book</h2>
-      </div>
-      <div class="mt-10 divide-y divide-[#e8e1d7] border-y border-[#e8e1d7]">
-        {bookFaqs.map((faq) => (
-          <details class="group py-6">
-            <summary class="cursor-pointer list-none text-2xl text-[#545454] marker:hidden">
+      <h2 id="nat-faq" class:list={[headingClass, 'text-center']}>Before you book</h2>
+      <div class="mt-10 divide-y divide-[#e8e1d7] border-y border-[#e8e1d7] md:mt-12">
+        {faqs.map((faq, index) => (
+          <details class="group" open={index === 0}>
+            <summary class:list={['cursor-pointer list-none py-6 text-2xl text-[#545454]', focusClass]}>
               <span class="flex items-center justify-between gap-6">
                 {faq.q}
-                <span class="text-[#c4924a] transition group-open:rotate-45">+</span>
+                <span class="text-[#8b642f] transition group-open:rotate-45" aria-hidden="true">+</span>
               </span>
             </summary>
-            <p class="mt-4 text-lg leading-8 text-[#545454]/80">{faq.a}</p>
+            <p class="max-w-[40rem] text-pretty pb-7 text-lg leading-8 text-[#545454]/85">{faq.a}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-white px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.5rem] border border-[#e8e1d7] bg-[#f8f6f2] md:grid-cols-[1.1fr_.9fr]">
-      <div class="px-8 py-12 md:px-12">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Where are you?</p>
-        <h2 class="mt-4 text-5xl md:text-6xl">Folsom, near Lake Natoma and the American River Parkway.</h2>
-        <p class="mt-6 text-xl leading-9 text-[#545454]/85">Not far from El Dorado Hills, Cameron Park, Orangevale, and Roseville.</p>
-        <a class="mt-6 inline-block rounded-xl bg-white px-4 py-3 text-[#545454] hover:text-[#c4924a]" href={mapsUrl}>101 Parkshore Drive, Folsom, CA 95630</a>
-      </div>
+  <section class="nat-banner nat-banner-close border-t border-[#e8e1d7]" aria-labelledby="nat-close">
+    <div class="nat-banner-media">
       <SessionPhoto
-        src={natoma}
-        alt="Morning mist over a calm river with trees along the bank"
-        sizes="(min-width: 768px) 36vw, calc(100vw - 2.5rem)"
-        class="aspect-[4/5] h-full w-full object-cover md:min-h-[420px]"
+        src={natomaMist}
+        alt="Morning mist lifting off calm water below low hills"
+        sizes="(min-width: 1024px) 68vw, 100vw"
+        class="nat-banner-img"
       />
+    </div>
+    <div class="mx-auto flex max-w-6xl items-center px-5 py-12 lg:min-h-[600px] lg:py-16">
+      <div class="w-full lg:max-w-[27rem] xl:max-w-[32rem]">
+        <h2 id="nat-close" class={headingClass}>Start when you’re ready</h2>
+        <p class="mt-6 max-w-[28rem] text-pretty text-xl leading-9 text-[#545454]">No pressure, and no need to have it figured out. Book a session, or send me a question first.</p>
+        <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <a class={bookClass} href={closeBookUrl}>Book a session</a>
+          <a class:list={[linkClass, 'self-center text-lg']} href="/contact/">Ask me a question</a>
+        </div>
+        <p class="mt-6 text-center text-base leading-7 text-[#545454] sm:text-left">On the booking page, choose <span class="whitespace-nowrap">a Somatic Experiencing® session.</span></p>
+        <p class="nat-rule mt-8 border-t pt-6 text-center text-lg leading-8 text-[#545454] sm:max-w-[24rem] sm:text-left">
+          <a class={linkClass} href={mapsUrl}>101 Parkshore Drive, Folsom, CA 95630</a>
+          <span class="block text-balance">Near Lake Natoma and the American River Parkway.</span>
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="px-5 pb-16">
-    <div class="mx-auto max-w-4xl rounded-[1.5rem] bg-[#545454] px-8 py-16 text-center text-white md:px-16">
-      <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">Start when you’re ready</p>
-      <h2 class="mt-4 text-5xl text-white md:text-6xl">Send a question. Book a session. Or just come in and see how it feels.</h2>
-      <a class="mt-8 inline-block rounded-full bg-[#c4924a] px-8 py-4 text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139]" href={closeBookUrl}>Book a session</a>
-      <p class="mt-6 text-lg text-white/85">Clothed · touch optional · <a class="underline decoration-white/40 underline-offset-4 hover:text-white" href={mapsUrl}>101 Parkshore Drive, Folsom, CA 95630</a></p>
-      <p class="mt-4 text-lg text-white/80">Never touched before? We can start with talking only. <a class="underline decoration-white/40 underline-offset-4 hover:text-white" href="/contact/">Ask a question first</a></p>
-      <p class="mx-auto mt-10 max-w-3xl text-sm leading-7 text-white/70">NeuroAffective Touch® is offered as wellness, bodywork, and nervous-system support. It’s not a substitute for medical care, psychotherapy, or emergency mental health support. Results vary.</p>
-    </div>
+  <section class="border-t border-[#e8e1d7] bg-white px-5 py-10" aria-label="About this work">
+    <p class="mx-auto max-w-3xl text-pretty text-center text-sm leading-7 text-[#545454]">NeuroAffective Touch® is offered as wellness, bodywork, and nervous-system support. It’s not a substitute for medical care, psychotherapy, or emergency mental health support. Results vary.</p>
   </section>
 </Layout>
+
+<style>
+  .nat-heading,
+  .nat-step {
+    color: #8b642f;
+  }
+  /* The site line color disappears on cream, so rules on tinted sections run one shade deeper. */
+  .nat-rule {
+    border-color: #e0d6c6;
+  }
+
+  .nat-title {
+    color: #8b642f;
+    font-size: clamp(1.7rem, 8.4vw, 2.4rem);
+    letter-spacing: 0.08em;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+  .nat-title-place {
+    display: block;
+    margin-top: 0.9rem;
+    font-family: "Abel", system-ui, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.28em;
+    line-height: 1.4;
+  }
+
+  .nat-banner {
+    --nat-fade: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(0 0 0 / 0.03) 4%,
+      rgb(0 0 0 / 0.1) 9%,
+      rgb(0 0 0 / 0.22) 14%,
+      rgb(0 0 0 / 0.4) 19%,
+      rgb(0 0 0 / 0.62) 25%,
+      rgb(0 0 0 / 0.82) 31%,
+      rgb(0 0 0 / 0.95) 37%,
+      #000 43%
+    );
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #f8f1e5;
+  }
+  .nat-banner-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .nat-banner-media :global(picture) {
+    height: 100%;
+  }
+  .nat-banner-media :global(.nat-banner-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+  .nat-banner-close .nat-banner-media :global(.nat-banner-img) {
+    object-position: 50% 22%;
+  }
+
+  .nat-portrait :global(.nat-portrait-img) {
+    aspect-ratio: 4 / 5;
+    transform: scale(1.32);
+    transform-origin: 48% 88%;
+  }
+
+  /* Safari still draws its own disclosure triangle without this. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .nat-banner-media {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .nat-title {
+      font-size: 2.83rem;
+    }
+    .nat-banner-media {
+      position: absolute;
+      inset: 0 -4vw 0 auto;
+      z-index: -1;
+      width: min(68vw, 1060px);
+      aspect-ratio: auto;
+      -webkit-mask-image: var(--nat-fade);
+      mask-image: var(--nat-fade);
+    }
+    /* The ellipse keeps the hands solid while the riverbank behind them melts into the cream. */
+    .nat-banner-hero .nat-banner-media {
+      -webkit-mask-image: radial-gradient(ellipse 40% 46% at 53% 62%, #000 70%, transparent 100%), var(--nat-fade);
+      mask-image: radial-gradient(ellipse 40% 46% at 53% 62%, #000 70%, transparent 100%), var(--nat-fade);
+    }
+  }
+  @media (min-width: 1280px) {
+    .nat-title {
+      font-size: 3.1rem;
+    }
+  }
+</style>
