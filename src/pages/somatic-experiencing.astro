@@ -175,9 +175,9 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
 >
   <!-- Hero styled like the Jaw Pain & TMJ page header: full-width image, text over the open left side on desktop, image on top and text below on mobile. -->
   <section class="se-hero relative isolate" aria-labelledby="se-hero-title">
-    <div class="se-hero-media relative aspect-[4/3] w-full overflow-hidden xl:absolute xl:inset-0 xl:aspect-auto">
+    <div class="se-hero-media relative aspect-[4/3] w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
       <picture class="block h-full w-full">
-        <source media="(min-width: 1280px)" srcset={heroBrainDesktop.src} />
+        <source media="(min-width: 1024px)" srcset={heroBrainDesktop.src} />
         <img
           src={heroBrainMobile.src}
           alt="A serene woman in profile with eyes closed, a softly glowing rose-and-gold brain inside her head and a warmer gold brainstem running down the back of her neck."
@@ -190,11 +190,11 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
         />
       </picture>
     </div>
-    <div class="se-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 xl:min-h-[640px] xl:py-12">
-      <div class="w-full xl:max-w-[580px]">
+    <div class="se-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-0">
+      <div class="w-full lg:max-w-[28rem] xl:max-w-[580px]">
         <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Somatic Experiencing® · Folsom, CA</p>
         <h1 id="se-hero-title" class="mt-4 text-4xl leading-tight text-[#2f2a24] sm:text-5xl md:mt-5 lg:text-6xl">A gentle, body-based way of working with stress and overwhelm</h1>
-        <div class="prose mt-6 text-xl text-[#545454]/85">
+        <div class="prose mt-6 text-xl text-[#545454]">
           <p>Somatic Experiencing® is a gentle body-based way of working with stress and overwhelm. It’s about re-establishing the body’s ability to naturally discharge stress and overwhelm at a pace that doesn’t re-traumatize. We do this by learning the unspoken language of the body and re-establishing the mind-body connection. People also call this somatic therapy. The office is in <a href="/serving/folsom-rolfing/">Folsom</a>.</p>
           <p class="mt-5">I’m a Somatic Experiencing® Practitioner (SEP). I hold the SEP Certificate from Somatic Experiencing International.</p>
           <p class="mt-4 text-sm leading-6">
@@ -444,8 +444,11 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
 
 <style>
   .se-hero-media picture { display: block; width: 100%; height: 100%; }
-  .se-hero .se-hero-img { object-position: 100% 40%; }
-  @media (min-width: 1280px) {
-    .se-hero .se-hero-img { object-position: 100% 50%; }
+  .se-hero .se-hero-img { object-position: 72% 40%; }
+  @media (min-width: 1024px) {
+    .se-hero .se-hero-img { object-position: 100% 42%; }
+    .se-hero-copy {
+      background: linear-gradient(90deg, rgba(245, 232, 210, 0.94) 0%, rgba(245, 232, 210, 0.86) 32%, rgba(245, 232, 210, 0.4) 48%, rgba(245, 232, 210, 0) 62%);
+    }
   }
 </style>

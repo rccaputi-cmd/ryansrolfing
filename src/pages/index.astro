@@ -8,7 +8,9 @@ import TenSeriesSection from '../components/TenSeriesSection.astro';
 import ClientExperiencePhotos from '../components/ClientExperiencePhotos.astro';
 import SessionPhoto from '../components/SessionPhoto.astro';
 import heroSession from '../assets/pages/photos/rolfing-session-upper-back.jpg';
-import { googleReviews, homepageQuotes } from '../data/google-reviews';
+import { googleReviews, homepageQuotes, reviewsById } from '../data/google-reviews';
+
+const heroReview = reviewsById(['biffy-cotter'])[0];
 
 const schema = [
   {
@@ -65,28 +67,27 @@ const schema = [
     />
    </div>
    <div class="home-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-12">
-    <div class="w-full lg:max-w-[400px]">
-     <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">
+    <div class="w-full lg:max-w-[520px]">
+     <h1 id="home-hero-title" class="home-hero-title uppercase tracking-[0.28em] text-[#8b642f]">
       Rolfing Structural Integration
-     </p>
-     <h1 id="home-hero-title" class="mt-4 text-4xl leading-tight text-[#2f2a24] sm:text-5xl md:mt-5 lg:text-6xl">
-      Put your body in good hands.
      </h1>
-     <p class="mt-6 max-w-xl text-xl leading-9 text-[#545454]/85">
-      Rolfing Structural Integration helps transform the factors that keep your body stuck in chronic pain and restricted movement patterns.
+     <p class="mt-6 max-w-md text-xl leading-9 text-[#545454]/85">
+      Rolfing SI helps transform the factors that keep your body stuck in chronic pain and restricted movement patterns.
      </p>
-     <p class="mt-5 max-w-xl text-xl leading-8 text-[#545454]">
-      A session is hands-on work with your body’s structure and fascia to ease pain and help posture and movement. It usually runs 60 to 90 minutes and is $270.
-     </p>
-     <div class="mt-8 flex flex-col gap-3">
+     <figure class="mt-5 max-w-md">
+      <blockquote class="font-display text-xl italic leading-8 text-[#2f2a24]">
+       “{heroReview.quote}”
+      </blockquote>
+      <figcaption class="mt-2 text-sm tracking-[0.08em] text-[#545454]">
+       — {heroReview.attribution}, Google review
+      </figcaption>
+     </figure>
+     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
       <a class="rounded-full bg-[#c4924a] px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#9b7139]" href={bookingUrl('home')}>
        Book a session
       </a>
-      <a class="rounded-full border border-[#c4924a] bg-white/80 px-8 py-4 text-center text-sm uppercase tracking-[0.18em] text-[#545454] transition hover:bg-white" href="/method/">
-       Explore the method
-      </a>
+      <GoogleRatingBadge size="button" />
      </div>
-     <GoogleRatingBadge class="mt-6" />
     </div>
    </div>
   </section>
@@ -347,12 +348,27 @@ const schema = [
   .home-hero-img {
     object-position: 54% 48%;
   }
+  .home-hero-title {
+    color: #8b642f;
+    font-family: "Abel", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 2.75rem;
+    line-height: 1.12;
+  }
+  @media (min-width: 640px) {
+    .home-hero-title {
+      font-size: 3.5rem;
+    }
+  }
   @media (min-width: 1024px) {
     .home-hero-img {
       object-position: 50% 46%;
     }
+    .home-hero-title {
+      font-size: 4.25rem;
+    }
     .home-hero-copy {
-      background: linear-gradient(90deg, rgba(248, 246, 242, 0.94) 0%, rgba(248, 246, 242, 0.8) 26%, rgba(248, 246, 242, 0.18) 40%, rgba(248, 246, 242, 0) 50%);
+      background: linear-gradient(90deg, rgba(248, 246, 242, 0.96) 0%, rgba(248, 246, 242, 0.9) 34%, rgba(248, 246, 242, 0.42) 50%, rgba(248, 246, 242, 0) 64%);
     }
   }
 </style>
