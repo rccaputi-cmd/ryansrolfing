@@ -192,11 +192,10 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
     </div>
     <div class="se-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 lg:min-h-[640px] lg:py-0">
       <div class="w-full lg:max-w-[28rem] xl:max-w-[580px]">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#8b642f]">Somatic Experiencing® · Folsom, CA</p>
-        <h1 id="se-hero-title" class="mt-4 text-4xl leading-tight text-[#2f2a24] sm:text-5xl md:mt-5 lg:text-6xl">A gentle, body-based way of working with stress and overwhelm</h1>
+        <h1 id="se-hero-title" class="se-hero-title uppercase tracking-[0.18em] text-[#8b642f]">Somatic Experiencing® · Folsom, CA</h1>
+        <p class="mt-4 text-xl leading-8 text-[#545454] sm:text-2xl sm:leading-9">A gentle, body-based way of working with stress and overwhelm</p>
         <div class="prose mt-6 text-xl text-[#545454]">
-          <p>Somatic Experiencing® is a gentle body-based way of working with stress and overwhelm. It’s about re-establishing the body’s ability to naturally discharge stress and overwhelm at a pace that doesn’t re-traumatize. We do this by learning the unspoken language of the body and re-establishing the mind-body connection. People also call this somatic therapy. The office is in <a href="/serving/folsom-rolfing/">Folsom</a>.</p>
-          <p class="mt-5">I’m a Somatic Experiencing® Practitioner (SEP). I hold the SEP Certificate from Somatic Experiencing International.</p>
+          <p>Somatic Experiencing® is a gentle body-based way of working with stress and overwhelm. It’s about re-establishing the body’s ability to naturally discharge stress and overwhelm at a pace that doesn’t re-traumatize.</p>
           <p class="mt-4 text-sm leading-6">
             <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href={seiLearnMoreUrl} target="_blank" rel="noopener">Learn more about Somatic Experiencing®<span class="sr-only"> (opens in a new tab)</span></a>
             <span class="mx-2 text-[#c4924a]" aria-hidden="true">·</span>
@@ -445,6 +444,19 @@ const heroBrainMobile = await getImage({ src: heroBrainGlowMobile, format: 'webp
 <style>
   .se-hero-media picture { display: block; width: 100%; height: 100%; }
   .se-hero .se-hero-img { object-position: 72% 40%; }
+  .se-hero-title {
+    color: #8b642f;
+    font-family: "Abel", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+  @media (min-width: 640px) {
+    .se-hero-title { font-size: 2.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .se-hero-title { font-size: 3rem; }
+  }
   @media (min-width: 1024px) {
     .se-hero .se-hero-img { object-position: 100% 42%; }
     .se-hero-copy {

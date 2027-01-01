@@ -93,7 +93,6 @@ export const homepageQuoteIds = [
   "laxmi-gandhi",
   "kyle-lundblom",
   "michael-coffman",
-  "arturo-fernandez",
   "james-vitiello",
   "n-mymka",
   "stephanie-shrum",
