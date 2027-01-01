@@ -89,16 +89,11 @@ const schema = [
 ---
 <Layout title="Cost | Ryan’s Rolfing" description="Session prices for Rolfing, jaw and TMJ sessions, and Somatic Experiencing with Ryan Caputi in Folsom, CA." schema={schema}>
   <section class="px-5 py-20 md:py-28">
-   <div class="mx-auto max-w-4xl text-center">
-    <h1 class="text-6xl leading-none md:text-8xl">
-     Cost
-    </h1>
-   </div>
-   <div class="mx-auto mt-16 max-w-3xl">
-    <h2 class="text-center text-4xl">
+   <div class="mx-auto max-w-3xl">
+    <h1 class="pricing-heading text-center text-5xl md:text-6xl">
      Pricing
-    </h2>
-    <div class="mt-8 space-y-8 text-left">
+    </h1>
+    <div class="mt-8 space-y-8 text-center">
      <div>
       <p class="text-xl leading-8 text-[#545454]">
        <span>Rolfing Session:</span>
@@ -113,7 +108,7 @@ const schema = [
      </div>
      <div>
       <p class="text-xl leading-8 text-[#545454]">
-       <a class="underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href="/rolfing-for-jaw-pain-tmj-folsom/">Specialized Rolfing session for the jaw (TMJ)</a><span>:</span>
+       <span>Specialized Rolfing session for the jaw (TMJ):</span>
        <span class="text-3xl text-[#545454]">$325</span>
       </p>
       <p class="mt-2 text-lg leading-8 text-[#545454]/85">
@@ -151,3 +146,9 @@ const schema = [
    </div>
   </section>
 </Layout>
+
+<style>
+  .pricing-heading {
+    color: #8b642f;
+  }
+</style>
