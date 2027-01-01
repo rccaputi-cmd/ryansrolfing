@@ -152,8 +152,10 @@ const nav = [
   },
   { href: "/services/", label: "Services" },
   {
+    href: "/about/",
     label: "About",
     children: [
+      { href: "/about/", label: "About Ryan" },
       { href: "/serving/", label: "Service Areas" },
       { href: "/blog/", label: "Articles" },
       { href: "/faq/", label: "FAQ" },
@@ -200,12 +202,31 @@ const nav = [
           <a href="/" class="whitespace-nowrap font-display text-xl tracking-[0.12em] text-[#545454] md:whitespace-normal md:text-2xl md:tracking-[0.16em]">RYAN’S ROLFING</a>
           <div class="hidden items-center gap-7 text-sm uppercase tracking-[0.16em] text-[#545454] md:flex">
             {nav.map((item) => item.children ? (
-              <div class="group relative py-2">
-                <button class="flex items-center gap-1 uppercase tracking-[0.16em] transition hover:text-[#c4924a]" aria-haspopup="true" aria-expanded="false">
-                  {item.label}
-                  <span class="text-[0.7rem] leading-none">▾</span>
-                </button>
-                <div class="invisible absolute left-1/2 top-full z-50 max-h-[70vh] w-72 -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#e8e1d7] bg-white p-3 text-left opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div class="group relative py-2" data-nav-dropdown>
+                {item.href ? (
+                  <div class="flex items-center gap-1">
+                    <a class="uppercase tracking-[0.16em] transition hover:text-[#c4924a]" href={item.href}>{item.label}</a>
+                    <button
+                      type="button"
+                      class="nav-dropdown-toggle flex items-center uppercase tracking-[0.16em] transition hover:text-[#c4924a]"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                      aria-controls={`desktop-${item.label.toLowerCase()}-menu`}
+                      aria-label={`${item.label} menu`}
+                    >
+                      <span class="text-[0.7rem] leading-none" aria-hidden="true">▾</span>
+                    </button>
+                  </div>
+                ) : (
+                  <button class="flex items-center gap-1 uppercase tracking-[0.16em] transition hover:text-[#c4924a]" aria-haspopup="true" aria-expanded="false">
+                    {item.label}
+                    <span class="text-[0.7rem] leading-none">▾</span>
+                  </button>
+                )}
+                <div
+                  id={item.href ? `desktop-${item.label.toLowerCase()}-menu` : undefined}
+                  class="nav-dropdown-panel invisible absolute left-1/2 top-full z-50 max-h-[70vh] w-72 -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#e8e1d7] bg-white p-3 text-left opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                >
                   {item.children.map((child) => (
                     <a class="block rounded-xl px-4 py-3 text-xs leading-5 tracking-[0.14em] transition hover:bg-[#f6f1ea] hover:text-[#c4924a]" href={child.href}>{child.label}</a>
                   ))}
@@ -235,6 +256,27 @@ const nav = [
             {nav.map((item) => (
               <li>
                 {item.children ? (
+                  item.href ? (
+                    <>
+                      <div class="flex items-center">
+                        <a class="block flex-1 rounded-xl px-3 py-3 hover:bg-[#f6f1ea] hover:text-[#c4924a]" href={item.href}>{item.label}</a>
+                        <button
+                          type="button"
+                          class="nav-dropdown-toggle inline-flex h-11 w-11 items-center justify-center rounded-full text-[#8b642f] hover:bg-[#f6f1ea]"
+                          aria-expanded="false"
+                          aria-controls={`mobile-${item.label.toLowerCase()}-menu`}
+                          aria-label={`${item.label} submenu`}
+                        >
+                          <span class="text-[0.7rem] leading-none" aria-hidden="true">▾</span>
+                        </button>
+                      </div>
+                      <ul id={`mobile-${item.label.toLowerCase()}-menu`} class="nav-dropdown-panel hidden space-y-1 border-l border-[#e8e1d7] pl-3">
+                        {item.children.map((child) => (
+                          <li><a class="block rounded-xl px-3 py-2 hover:bg-[#f6f1ea] hover:text-[#c4924a]" href={child.href}>{child.label}</a></li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
                   <>
                     <p class="px-3 pb-1 pt-3 text-xs tracking-[0.2em] text-[#8b642f]">{item.label}</p>
                     <ul class="space-y-1 border-l border-[#e8e1d7] pl-3">
@@ -243,6 +285,7 @@ const nav = [
                       ))}
                     </ul>
                   </>
+                  )
                 ) : (
                   <a class="block rounded-xl px-3 py-3 hover:bg-[#f6f1ea] hover:text-[#c4924a]" href={item.href}>{item.label}</a>
                 )}
@@ -312,7 +355,56 @@ const nav = [
       if (event.matches) setOpen(false);
     });
   }
+
+  const dropdownToggles = document.querySelectorAll<HTMLButtonElement>('.nav-dropdown-toggle');
+  const setDropdownOpen = (toggle: HTMLButtonElement, open: boolean) => {
+    const panelId = toggle.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    const dropdown = toggle.closest('[data-nav-dropdown]');
+    toggle.setAttribute('aria-expanded', String(open));
+    dropdown?.classList.toggle('is-open', open);
+    if (panel?.classList.contains('hidden') || panel?.id.startsWith('mobile-')) {
+      panel?.classList.toggle('hidden', !open);
+    }
+  };
+  dropdownToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      dropdownToggles.forEach((other) => {
+        if (other !== toggle) setDropdownOpen(other, false);
+      });
+      setDropdownOpen(toggle, open);
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    dropdownToggles.forEach((toggle) => {
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        setDropdownOpen(toggle, false);
+        toggle.focus();
+      }
+    });
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    dropdownToggles.forEach((toggle) => {
+      const dropdown = toggle.closest('[data-nav-dropdown], li');
+      if (toggle.getAttribute('aria-expanded') === 'true' && dropdown && !dropdown.contains(target)) {
+        setDropdownOpen(toggle, false);
+      }
+    });
+  });
 </script>
+
+<style>
+  @media (min-width: 768px) {
+    [data-nav-dropdown].is-open .nav-dropdown-panel {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+</style>
 
   </body>
 </html>

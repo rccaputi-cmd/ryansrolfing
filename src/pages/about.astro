@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { bookingUrl } from '../lib/booking';
 import GoogleRatingBadge from '../components/GoogleRatingBadge.astro';
 import SessionPhoto from '../components/SessionPhoto.astro';
+import AboutIntro from '../components/AboutIntro.astro';
 import skeleton from '../assets/pages/photos/anatomy-teaching-skeleton.jpg';
 
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=101+Parkshore+Drive+Folsom+CA+95630';
@@ -21,13 +22,11 @@ const doors = [
         <p class="text-sm uppercase tracking-[0.28em] text-[#c4924a]">About Ryan · Folsom, CA</p>
         <h1 class="mt-5 text-6xl leading-none md:text-8xl">A genuinely dedicated Rolfer.</h1>
         <div class="prose mt-8 text-xl text-[#545454]/85">
-          <p>Hi, I’m Ryan. I’m a Certified Rolfer with over a decade of experience helping people work through chronic pain and long-standing patterns of tension, strain, and restricted movement.</p>
-          <p>I see clients at 101 Parkshore Drive in Folsom, close to Lake Natoma and the American River Parkway.</p>
-          <p>I’ve traveled around the country to deepen my Rolfing practice with continuing education in Hybrid Osteopathic-Influenced Manual Therapy Principles, NeuroAffective Touch® Foundation Training, and Levels 1 &amp; 2 of <a href="/craniosacral-therapy-folsom/">Upledger Craniosacral Therapy</a>.</p>
-          <p>I’m a Somatic Experiencing® Practitioner (SEP). I hold the SEP Certificate from Somatic Experiencing International.</p>
-          <p class="mt-4 text-sm leading-6">
-            <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href="https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3" target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a>
-          </p>
+          <AboutIntro>
+            <p class="mt-4 text-sm leading-6">
+              <a class="text-[#8b642f] underline decoration-[#c4924a]/70 underline-offset-4 transition hover:text-[#c4924a]" href="https://portal.traumahealing.org/s/find-a-practitioner?c__profile=ryan-caputi-54198c0a46b3" target="_blank" rel="noopener">View my SEI practitioner profile<span class="sr-only"> (opens in a new tab)</span></a>
+            </p>
+          </AboutIntro>
         </div>
         <p class="mt-6 text-lg leading-8 text-[#545454]/85">
           <a class="underline decoration-[#c4924a] underline-offset-4 hover:text-[#c4924a]" href={mapsUrl}>101 Parkshore Drive, Folsom, CA 95630</a>
@@ -58,16 +57,13 @@ const doors = [
   </section>
 
   <section class="bg-[#f8f6f2] px-5 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+    <div class="mx-auto max-w-3xl">
       <SessionPhoto
         src={skeleton}
         alt="Ryan explaining spinal anatomy on a skeleton model."
         sizes="(min-width: 768px) 46vw, calc(100vw - 2.5rem)"
         class="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
       />
-      <div class="prose text-xl text-[#545454]/85">
-        <p>My love of embodiment practices such as yoga and meditation led me to discover Rolfing. It has taken my understanding of the body to incredible heights, and I’ve dedicated myself to this craft I love.</p>
-      </div>
     </div>
   </section>
 </Layout>
