@@ -54,22 +54,22 @@ const schema = [
 ];
 ---
 <Layout title="Rolfing Massage in Folsom, CA | Structural Bodywork" description="Certified Rolfer Ryan Caputi offers Rolfing massage — deep fascia bodywork, not a usual massage — and Somatic Experiencing in Folsom. Book a first session." schema={schema}>
-  <!-- Desktop: text panel on the left, full session photo on the right. Mobile: photo on top, text below. -->
-  <section class="home-hero" aria-labelledby="home-hero-title">
-   <div class="home-hero-media">
+  <!-- Hero styled like the Jaw Pain & TMJ page header: full-width image, text over the open left side on desktop, image on top and text below on mobile. -->
+  <section class="home-hero relative isolate" aria-labelledby="home-hero-title">
+   <div class="home-hero-media relative aspect-[4/3] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
     <SessionPhoto
      src={heroSession}
      alt="Ryan working on a client's upper back during a Rolfing session"
-     sizes="(min-width: 1024px) 70vw, 100vw"
+     sizes="1600px"
      loading="eager"
      fetchpriority="high"
      quality={85}
-     class="home-hero-img"
+     class="home-hero-img h-full w-full object-cover"
     />
    </div>
-   <div class="home-hero-copy">
-    <div class="home-hero-copy-inner">
-     <h1 id="home-hero-title" class="home-hero-title uppercase tracking-[0.28em] text-[#8b642f]">
+   <div class="home-hero-copy relative mx-auto flex max-w-6xl items-center px-5 py-10 md:h-[580px] md:py-0">
+    <div class="w-full md:max-w-[580px]">
+     <h1 id="home-hero-title" class="home-hero-title uppercase tracking-[0.08em] text-[#8b642f]">
       Rolfing Structural Integration
      </h1>
      <p class="mt-6 max-w-md text-xl leading-9 text-[#545454]/85">
@@ -344,21 +344,21 @@ const schema = [
   .home-hero {
     background: #f8f6f2;
   }
-  .home-hero-media {
-    overflow: hidden;
-  }
-  .home-hero-media :global(picture),
-  .home-hero-media :global(.home-hero-img) {
+  .home-hero-media :global(picture) {
     display: block;
+    position: relative;
     width: 100%;
-    height: auto;
+    height: 100%;
   }
-  .home-hero-copy {
-    padding: 2.5rem 1.25rem;
+  .home-hero-media :global(.home-hero-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 18% 48%;
   }
   .home-hero-title {
     color: #8b642f;
-    font-family: "Abel", system-ui, sans-serif;
+    font-family: "Bellefair", Georgia, serif;
     font-weight: 400;
     font-size: 1.83rem;
     line-height: 1.12;
@@ -368,32 +368,32 @@ const schema = [
       font-size: 2.33rem;
     }
   }
-  @media (min-width: 1024px) {
-    .home-hero {
-      display: grid;
-      grid-template-columns: minmax(42rem, 52%) minmax(0, 1fr);
-      align-items: center;
-      max-width: 1600px;
-      margin-inline: auto;
+  @media (min-width: 768px) {
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(248, 246, 242, 0.96) 0%, rgba(248, 246, 242, 0.9) 26%, rgba(248, 246, 242, 0.42) 40%, rgba(248, 246, 242, 0) 54%);
     }
     .home-hero-copy {
-      grid-column: 1;
-      grid-row: 1;
-      padding: 2.25rem 1.5rem 2.25rem 2rem;
-      background: #f8f6f2;
-    }
-    .home-hero-media {
-      grid-column: 2;
-      grid-row: 1;
-      background: #f8f6f2;
-    }
-    .home-hero-title {
-      font-size: 2.83rem;
+      z-index: 2;
     }
     .home-hero-media :global(.home-hero-img) {
-      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 110%;
       max-width: none;
-      margin-left: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 46%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .home-hero-title {
+      font-size: 2.83rem;
     }
   }
 </style>
